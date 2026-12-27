@@ -1,0 +1,120 @@
+{
+    "sourceRevision":  "82de6643cdc29eceb1686796c847286ecf66ce09",
+    "recognition":  "Synthetic Web Speech results delivered to the real application handlers; no physical microphone recognition tested.",
+    "commands":  [
+                     {
+                         "text":  "Home",
+                         "observedUrlAfterDispatch":  "http://127.0.0.1:3011/app/requester/settings"
+                     },
+                     {
+                         "text":  "Open navigation",
+                         "observedUrlAfterDispatch":  "http://127.0.0.1:3011/app/requester"
+                     },
+                     {
+                         "text":  "Home",
+                         "observedUrlAfterDispatch":  "http://127.0.0.1:3011/app/requester"
+                     },
+                     {
+                         "text":  "Open tracking",
+                         "observedUrlAfterDispatch":  "http://127.0.0.1:3011/app/requester"
+                     },
+                     {
+                         "text":  "Home",
+                         "observedUrlAfterDispatch":  "http://127.0.0.1:3011/app/requester"
+                     },
+                     {
+                         "text":  "Open navigation",
+                         "observedUrlAfterDispatch":  "http://127.0.0.1:3011/app/requester"
+                     },
+                     {
+                         "text":  "Home",
+                         "observedUrlAfterDispatch":  "http://127.0.0.1:3011/app/requester"
+                     },
+                     {
+                         "text":  "Open tracking",
+                         "observedUrlAfterDispatch":  "http://127.0.0.1:3011/app/requester/track/LIVE-DEMO-002"
+                     }
+                 ],
+    "speechRequests":  [
+                           {
+                               "text":  "Settings. Use System settings for appearance and language, Request settings for voice guidance, and Profile to review your saved information.",
+                               "lang":  "en-ZA"
+                           },
+                           {
+                               "text":  "Your responder is on the way. Keep your phone available.",
+                               "lang":  "en-ZA"
+                           },
+                           {
+                               "text":  "Active emergency. Medical. Current request status. en route. Location. Campus request point, Potchefstroom. Your emergency is with dispatch. A responder has not been assigned yet.",
+                               "lang":  "en-ZA"
+                           },
+                           {
+                               "text":  "Active emergency. Medical. Current request status. en route. Location. Campus request point, Potchefstroom. Responder. Thandi Mokoena. is on the way. Estimated arrival. 6 minutes",
+                               "lang":  "en-ZA"
+                           },
+                           {
+                               "text":  "Request LIVE-DEMO-002 status: en route. Responder Thandi Mokoena is on the way. Estimated arrival: 6 minutes.",
+                               "lang":  "en-ZA"
+                           },
+                           {
+                               "text":  "Request tracking. I will tell you the current emergency status and announce when a responder is assigned or arrives.",
+                               "lang":  "en-ZA"
+                           },
+                           {
+                               "text":  "Settings. Use System settings for appearance and language, Request settings for voice guidance, and Profile to review your saved information.",
+                               "lang":  "en-ZA"
+                           },
+                           {
+                               "text":  "Your responder is on the way. Keep your phone available.",
+                               "lang":  "en-ZA"
+                           },
+                           {
+                               "text":  "Active emergency. Medical. Current request status. en route. Location. Campus request point, Potchefstroom. Your emergency is with dispatch. A responder has not been assigned yet.",
+                               "lang":  "en-ZA"
+                           },
+                           {
+                               "text":  "Active emergency. Medical. Current request status. en route. Location. Campus request point, Potchefstroom. Responder. Thandi Mokoena. is on the way. Estimated arrival. 6 minutes",
+                               "lang":  "en-ZA"
+                           },
+                           {
+                               "text":  "Request LIVE-DEMO-002 status: en route. Responder Thandi Mokoena is on the way. Estimated arrival: 6 minutes.",
+                               "lang":  "en-ZA"
+                           },
+                           {
+                               "text":  "Request tracking. I will tell you the current emergency status and announce when a responder is assigned or arrives.",
+                               "lang":  "en-ZA"
+                           }
+                       ],
+    "pages":  [
+                  "live-system-afrikaans",
+                  "live-assistant-afrikaans",
+                  "live-assistant-afrikaans-detail",
+                  "live-blind-voice-settings",
+                  "live-blind-voice-settings-detail",
+                  "live-voice-navigation",
+                  "live-voice-tracking",
+                  "live-phone-requester-map",
+                  "live-phone-requester-tracking",
+                  "live-phone-responder-mission",
+                  "live-phone-responder-tracking",
+                  "live-voice-navigation-detail",
+                  "live-voice-tracking-detail"
+              ],
+    "assistant":  {
+                      "language":  "Afrikaans",
+                      "source":  "Authored sample response streamed into the actual UI; not a model-generated translation.",
+                      "answer":  "Maak jou aktiewe versoek oop en kies **Open tracking**. Die kaart wys waar die toegewese responder is en gee â€™n beraamde aankomstyd.\n\n**Assigned** beteken dat â€™n responder gekies is. **En route** beteken dat die responder op pad is na jou ligging. Jy kan die kaart oop hou terwyl jy die status volg."
+                  },
+    "verifiedOutcomes":  {
+                             "finalTrackingPath":  "/app/requester/track/LIVE-DEMO-002",
+                             "finalTrackingMapLoaded":  true,
+                             "responderPhoneTrackingOpened":  true,
+                             "navigationChoicesVisible":  true,
+                             "requesterPhoneTrackingOpened":  true,
+                             "voiceSettingsEnabled":  [
+                                                          "voiceNavigation",
+                                                          "voiceGuidance",
+                                                          "blindVoiceGuidance"
+                                                      ]
+                         }
+}

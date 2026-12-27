@@ -1,0 +1,29 @@
+{
+  "reviewedAt": "2026-12-20T08:53:57.053Z",
+  "desktop": {
+    "width": 1440,
+    "height": 1100
+  },
+  "mobile": {
+    "width": 390,
+    "height": 844
+  },
+  "technologyRows": 8,
+  "reviewedScreens": [
+    "rvas-soc-alerts",
+    "rvas-ai-alert-answer",
+    "rvas-ai-mitigation-controls-detail",
+    "rvas-ai-service-impact-detail"
+  ],
+  "pageErrors": [],
+  "checks": [
+    "Docker and microservices work area",
+    "Separate technology descriptions",
+    "RVAS screen selection and image loading",
+    "Equal desktop panels",
+    "Two explanatory paragraphs per screen",
+    "Brief recorded-run labels",
+    "No capture-data wording in public explanations",
+    "Single-column technologies and no phone horizontal overflow"
+  ]
+}

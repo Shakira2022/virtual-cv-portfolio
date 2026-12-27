@@ -1,15 +1,16 @@
 import type React from "react"
 import "./globals.css"
-import { Inter } from "next/font/google"
-
-const inter = Inter({ subsets: ["latin"] })
+import { OwnerBookingsProvider } from "@/components/owner-bookings-provider"
+import { GuestProvider } from "@/components/guest-provider"
 
 export const metadata = {
-  title: "Muhle Mabunda - Portfolio",
+  title: "Muhle Mabunda | Software Developer",
   description:
-    "Full-Stack Developer with expertise in modern web technologies, AI integration, and healthcare solutions.",
-  generator: "v0.dev",
+    "Muhle Mabunda's software development portfolio, focused on backend systems, APIs, distributed applications, and practical AI.",
+  generator: "Next.js",
 }
+
+export const viewport = { themeColor: "#101214" }
 
 export default function RootLayout({
   children,
@@ -17,8 +18,8 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={inter.className}>{children}</body>
+    <html lang="en" className="dark">
+      <body><OwnerBookingsProvider><GuestProvider>{children}</GuestProvider></OwnerBookingsProvider></body>
     </html>
   )
 }

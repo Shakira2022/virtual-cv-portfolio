@@ -1,0 +1,20 @@
+{
+  "reviewedAt": "2026-12-20T21:30:47.414Z",
+  "backend": "Neon PostgreSQL",
+  "isolatedSchema": true,
+  "productionRecordsChanged": false,
+  "checks": [
+    "Unchanged guest entry and booking form save to Neon",
+    "One-minute time scroller and edit form retain their existing behavior",
+    "Visitor ownership and anonymous availability remain private",
+    "Owner sign-in, booking confirmation, and messages use cloud records",
+    "Read receipts persist across reload and another signed-in browser",
+    "Owner push-device endpoint returns a numeric device count",
+    "The phone layout remains usable without overflow",
+    "The local shared gateway authorizes app requests against Neon",
+    "Portfolio cookies stay isolated from HTTP and upgraded app traffic",
+    "Cancelling a cloud booking blocks requests and closes an active upgraded connection"
+  ],
+  "externalNotificationsSent": false,
+  "pageErrors": []
+}

@@ -1,0 +1,139 @@
+{
+  "reviewedAt": "2026-12-20T15:11:26.017Z",
+  "realBookingsChanged": false,
+  "layouts": [
+    {
+      "name": "laptop",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      },
+      "horizontalOverflow": false,
+      "heroWidth": 1232,
+      "copyToPortrait": 88,
+      "portraitRatio": 1.5,
+      "sectionColumns": [
+        {
+          "selector": ".about-section",
+          "gap": "76px"
+        },
+        {
+          "selector": ".preview-layout",
+          "gap": "40px"
+        },
+        {
+          "selector": ".skills-section",
+          "gap": "56px"
+        },
+        {
+          "selector": ".technology-list",
+          "gap": "44px"
+        },
+        {
+          "selector": ".contact-section",
+          "gap": "64px"
+        }
+      ]
+    },
+    {
+      "name": "wide",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "horizontalOverflow": false,
+      "heroWidth": 1232,
+      "copyToPortrait": 88,
+      "portraitRatio": 1.5,
+      "sectionColumns": [
+        {
+          "selector": ".about-section",
+          "gap": "76px"
+        },
+        {
+          "selector": ".preview-layout",
+          "gap": "40px"
+        },
+        {
+          "selector": ".skills-section",
+          "gap": "56px"
+        },
+        {
+          "selector": ".technology-list",
+          "gap": "44px"
+        },
+        {
+          "selector": ".contact-section",
+          "gap": "64px"
+        }
+      ]
+    },
+    {
+      "name": "ultrawide",
+      "viewport": {
+        "width": 2560,
+        "height": 1080
+      },
+      "horizontalOverflow": false,
+      "heroWidth": 1232,
+      "copyToPortrait": 88,
+      "portraitRatio": 1.5,
+      "sectionColumns": [
+        {
+          "selector": ".about-section",
+          "gap": "76px"
+        },
+        {
+          "selector": ".preview-layout",
+          "gap": "40px"
+        },
+        {
+          "selector": ".skills-section",
+          "gap": "56px"
+        },
+        {
+          "selector": ".technology-list",
+          "gap": "44px"
+        },
+        {
+          "selector": ".contact-section",
+          "gap": "64px"
+        }
+      ]
+    },
+    {
+      "name": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": false,
+      "heroWidth": 346,
+      "copyToPortrait": -313,
+      "portraitRatio": 1.5,
+      "sectionColumns": [
+        {
+          "selector": ".about-section",
+          "gap": "30px"
+        },
+        {
+          "selector": ".preview-layout",
+          "gap": "25px"
+        },
+        {
+          "selector": ".skills-section",
+          "gap": "40px"
+        },
+        {
+          "selector": ".technology-list",
+          "gap": "44px"
+        },
+        {
+          "selector": ".contact-section",
+          "gap": "20px"
+        }
+      ]
+    }
+  ],
+  "pageErrors": []
+}

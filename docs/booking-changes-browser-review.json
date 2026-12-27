@@ -1,0 +1,21 @@
+{
+  "reviewedAt": "2026-12-20T20:05:29.181Z",
+  "isolatedDatabase": true,
+  "realBookingsChanged": false,
+  "checks": [
+    "Existing owner messages stand out and can be marked read",
+    "Read receipts persist after reload and cross-browser sign-in",
+    "A new reply becomes unread and rejects an old read action",
+    "Guests cannot edit or acknowledge another account booking",
+    "Availability exclusion requires booking ownership",
+    "Scroller hides booked hours and overlapping minutes",
+    "Scroller offers 09:00 through 18:00 and restricts 18 to minute 00",
+    "Changing the date warns about and clears an unavailable chosen time",
+    "Visitor edits preserve entered features and return to pending confirmation",
+    "Edited bookings release the old time and hold the new time",
+    "Stale edits and overlapping edits fail without changing records",
+    "Edit save disables all sheet controls except Close",
+    "Reply and time scroller fit on a phone"
+  ],
+  "pageErrors": []
+}

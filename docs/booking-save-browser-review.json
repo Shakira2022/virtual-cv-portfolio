@@ -1,0 +1,15 @@
+{
+  "reviewedAt": "2026-12-20T15:02:30.729Z",
+  "apiResponsesIntercepted": true,
+  "realBookingsChanged": false,
+  "checks": [
+    "All inputs and all sheet controls except Close disable during saving",
+    "Escape does not bypass the close-only state",
+    "Failure restores controls and preserves entered details",
+    "Success restores controls after guest refresh",
+    "The top X closes the sheet during saving",
+    "Closing during a save does not leave the next sheet locked",
+    "One API request per intentional submission"
+  ],
+  "pageErrors": []
+}

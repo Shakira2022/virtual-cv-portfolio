@@ -1,0 +1,36 @@
+{
+  "checkedAt": "2026-12-21T18:33:38.608Z",
+  "uiUsesIsolatedFixtures": true,
+  "realEmailsSent": 0,
+  "schedulerRejectsUnauthenticated": true,
+  "emailLinkKeepsGuestAccessChecks": true,
+  "results": [
+    {
+      "width": 390,
+      "requiredEmail": true,
+      "reminderChoice": true,
+      "saveControlsDisabled": true,
+      "editPersists": true,
+      "privateSummary": true,
+      "noBrowserErrors": true
+    },
+    {
+      "width": 1280,
+      "requiredEmail": true,
+      "reminderChoice": true,
+      "saveControlsDisabled": true,
+      "editPersists": true,
+      "privateSummary": true,
+      "noBrowserErrors": true
+    }
+  ],
+  "smtpAuthentication": "Verified; no test email sent",
+  "storageTests": [
+    "SQLite passed",
+    "Isolated Neon schema passed"
+  ],
+  "bookingRegressionTests": "Passed",
+  "productionBuild": "Passed",
+  "typeCheck": "Only the existing calendar/chart/toast errors remain",
+  "scheduler": "Local worker running; hosted endpoint available but no external schedule installed"
+}

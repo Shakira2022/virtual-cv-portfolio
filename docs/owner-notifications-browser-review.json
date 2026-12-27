@@ -1,0 +1,21 @@
+{
+  "reviewedAt": "2026-12-20T13:48:31.359Z",
+  "isolatedDatabase": true,
+  "realNotificationsSent": false,
+  "pushSubscription": "Browser subscription API was simulated; service-worker registration and authenticated save/remove requests ran normally. Delivery queue uses a separate fake sender in the unit test.",
+  "checks": [
+    "Owner signs in inside the same session sheet",
+    "Owner sees a different visitor’s request",
+    "Owner confirms date/time, duration, and instructions in that row",
+    "Visitor sees the confirmation without owner controls",
+    "Visitor cannot approve requests through the API",
+    "Service worker registers under /portfolio",
+    "Owner push subscription saves and removes",
+    "Unauthorised subscription attempts rejected",
+    "New visitor request appears automatically with pending count and on-page notification",
+    "Tab title shows pending count",
+    "Owner phone layout fits 390px",
+    "Logout revokes the stored owner token"
+  ],
+  "pageErrors": []
+}

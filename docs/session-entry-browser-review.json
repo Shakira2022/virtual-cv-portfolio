@@ -1,0 +1,16 @@
+{
+  "reviewedAt": "2026-12-20T14:57:46.089Z",
+  "isolatedDatabase": true,
+  "checks": [
+    "Homepage is absent during a delayed session check",
+    "Missing guest sees welcome as the first view",
+    "Welcome does not wait for the separate owner-dashboard request",
+    "Homepage mounts after choosing a guest name",
+    "Remembered guest gets no welcome flash",
+    "Sign-in from the first welcome still opens saved sessions",
+    "Failed session check stays on retry screen",
+    "Retry opens welcome without rendering the homepage",
+    "Phone entry view has no horizontal overflow"
+  ],
+  "pageErrors": []
+}

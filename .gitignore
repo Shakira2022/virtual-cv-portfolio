@@ -5,19 +5,41 @@
 
 # next.js
 /.next/
+/.next-*/
+/.capture-work/
+/.data/
 /out/
 
 # production
 /build
 
 # debug
+*.log
+*.pid
+*.pid.lock
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
+# generated test and tool output
+/coverage/
+/playwright-report/
+/test-results/
+/.cache/
+/.tmp/
+
+# local booking databases and owner credentials
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+owner-password.txt
+owner-access.txt
+
 # env files
 .env*
+!.env.example
 
 # vercel
 .vercel
@@ -25,3 +47,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# editor and operating system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini

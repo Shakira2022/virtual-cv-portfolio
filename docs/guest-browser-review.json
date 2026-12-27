@@ -1,0 +1,20 @@
+{
+  "reviewedAt": "2026-12-20T14:41:36.232Z",
+  "isolatedDatabase": true,
+  "checks": [
+    "Landing popup explains guest name without password",
+    "Name remembered after reload",
+    "Password created only by first successful booking",
+    "Requested time is immediately disabled for another guest",
+    "Availability exposes no identities or booking IDs",
+    "Other guests cannot read, cancel, or open private requests",
+    "Failed overlapping booking does not set a password",
+    "Name/password recovers the same guest sessions in a new browser",
+    "Wrong password rejected",
+    "Guest sign-out revokes the old cookie",
+    "Owner rescheduling releases the original time",
+    "Concurrent requests for the same time produce one success and one conflict",
+    "Phone popup fits 390px"
+  ],
+  "pageErrors": []
+}

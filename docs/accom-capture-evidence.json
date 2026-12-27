@@ -1,0 +1,127 @@
+{
+  "capturedAt": "2026-12-21T14:24:13.539Z",
+  "source": "Accom / UniCOM running local application and administration workspace",
+  "screenshotCount": 67,
+  "theme": "All published Accom gallery screenshots captured with the app in light mode.",
+  "chapters": [
+    "Student life",
+    "Discovering a place",
+    "Knowing the area",
+    "Applications and identity",
+    "Conversations and AI",
+    "Accommodation workspace",
+    "University administration",
+    "Platform administration"
+  ],
+  "viewports": {
+    "phone": 37,
+    "desktop": 30
+  },
+  "authentication": "Existing supplied accounts. Both administrators completed normal device verification with the user. No alternate authentication route or verification bypass was added.",
+  "apiResponsesMocked": false,
+  "privacy": "Contact details and long personal identifiers masked in public images. No passwords, passkeys, authenticator secrets or recovery codes included.",
+  "messaging": {
+    "studentToLandlordMs": 4058,
+    "landlordToStudentMs": 4532,
+    "manualRefreshUsed": false,
+    "navigations": [],
+    "recordedAt": "2026-12-21T13:44:25.906Z",
+    "studentMessageDelivered": true,
+    "landlordReplyDelivered": true
+  },
+  "assistant": {
+    "generatedInRunningApp": true,
+    "model": "gemma3:1b-it-q4_K_M",
+    "scope": "Actual accommodation cards and a generated practical answer about WiFi, study space and house rules.",
+    "limitations": "Generated advice must be checked against current listing details. Earlier generated price comparisons in the same conversation included inaccurate ranking or distance associations."
+  },
+  "workflows": {
+    "newApplication": "New Mooirivier Student Living draft and document gate; no substitute identity documents uploaded. Existing Bunting Road history is shown separately.",
+    "posts": "Student post published through the normal UI; landlord account commented. Both the published post and comment were captured.",
+    "stories": "Student text story published through the normal UI; landlord viewed, liked and replied; author viewer list captured.",
+    "communityCreation": "Details, privacy and features captured as a draft. A discovered Continue-button auto-submit bug was fixed and verified. The unused single-member community created by that bug was archived through its owner controls.",
+    "universityApproval": "Actual source table, review interface and policy gate. No policy, accreditation list or residence decision published for the screenshots.",
+    "maps": "Current Street View handoff opens Google Maps; embedded panoramas remain planned."
+  },
+  "sourceFiles": {
+    "originalConfigurationChecks": [
+      {
+        "file": "app/package.json",
+        "unchanged": true
+      },
+      {
+        "file": "app/next.config.mjs",
+        "unchanged": true
+      },
+      {
+        "file": "app/tsconfig.json",
+        "unchanged": true
+      },
+      {
+        "file": "app/.env.local",
+        "unchanged": true
+      },
+      {
+        "file": "app/AGENTS.md",
+        "unchanged": true
+      },
+      {
+        "file": "admin/package.json",
+        "unchanged": true
+      },
+      {
+        "file": "admin/next.config.mjs",
+        "unchanged": true
+      },
+      {
+        "file": "admin/tsconfig.json",
+        "unchanged": true
+      },
+      {
+        "file": "admin/.env.local",
+        "unchanged": true
+      },
+      {
+        "file": "admin/AGENTS.md",
+        "unchanged": true
+      }
+    ],
+    "requestedAccomFixes": [
+      {
+        "file": "app/globals.css",
+        "applied": true
+      },
+      {
+        "file": "components/tabs/profile-tab.tsx",
+        "applied": true
+      },
+      {
+        "file": "components/tabs/profile-tab-landlord.tsx",
+        "applied": true
+      },
+      {
+        "file": "components/communities/community-settings-sheet.tsx",
+        "applied": true
+      }
+    ]
+  },
+  "temporaryServices": {
+    "status": "Restored and verified healthy",
+    "originalCoreRoutingRestored": true,
+    "originalAiModelSettingsRestored": true
+  },
+  "checks": {
+    "productionPortfolioBuild": "Passed",
+    "responsivePortfolio": "Passed at 390, 900, 1024, 1280 and 1920 pixels",
+    "ownerBookingControls": "Passed at 390 and 1280 pixels with isolated fixtures; no real booking changed.",
+    "actualProfileThemes": "Dark and light computed surfaces checked for student and landlord.",
+    "communityWizard": "Continue produced zero submit attempts; explicit Create produced one. Regression-test writes were blocked.",
+    "validationScope": "Portfolio production build skips lint and type validation under the existing repository configuration. Existing unrelated UI type errors remain. The Accom source changes were verified through browser checks; a full Accom production build was not run."
+  },
+  "cleanup": {
+    "privateCredentialCopiesRemoved": true,
+    "supersededImagesArchived": 72,
+    "originalAccountThemePreferencesRestored": true,
+    "captureBrowsersAndServersClosed": true
+  }
+}

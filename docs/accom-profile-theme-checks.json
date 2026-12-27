@@ -1,0 +1,45 @@
+{
+  "checkedAt": "2026-12-21T13:24:40.576Z",
+  "checks": [
+    {
+      "role": "student",
+      "theme": "dark",
+      "surfaces": [
+        {
+          "background": "rgb(16, 16, 18)",
+          "color": "rgb(244, 244, 245)"
+        }
+      ]
+    },
+    {
+      "role": "student",
+      "theme": "light",
+      "surfaces": [
+        {
+          "background": "rgb(240, 242, 245)",
+          "color": "oklch(0.145 0 0)"
+        }
+      ]
+    },
+    {
+      "role": "landlord",
+      "theme": "dark",
+      "surfaces": [
+        {
+          "background": "rgb(16, 16, 18)",
+          "color": "rgb(244, 244, 245)"
+        }
+      ]
+    },
+    {
+      "role": "landlord",
+      "theme": "light",
+      "surfaces": [
+        {
+          "background": "rgb(240, 242, 245)",
+          "color": "oklch(0.145 0 0)"
+        }
+      ]
+    }
+  ]
+}

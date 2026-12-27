@@ -4,9 +4,21 @@
   "private": true,
   "scripts": {
     "build": "next build",
-    "dev": "next dev",
+    "dev": "node scripts/serve-shared.cjs --dev",
     "lint": "next lint",
-    "start": "next start"
+    "start": "node scripts/serve-shared.cjs",
+    "bookings:setup": "node scripts/setup-bookings.cjs",
+    "test:bookings": "node scripts/verify-bookings.cjs",
+    "test:owner-alerts": "node scripts/verify-owner-alerts.cjs",
+    "test:guests": "node scripts/verify-guests.cjs",
+    "test:booking-changes": "node scripts/verify-booking-changes.cjs",
+    "test:neon": "node scripts/verify-neon.cjs",
+    "bookings:migrate-neon": "node scripts/migrate-bookings-to-neon.cjs",
+    "bookings:email-worker": "node scripts/booking-email-worker.cjs",
+    "test:booking-emails": "node scripts/verify-booking-emails.cjs"
+  },
+  "engines": {
+    "node": ">=22.13.0"
   },
   "dependencies": {
     "@emotion/is-prop-valid": "latest",
@@ -38,6 +50,7 @@
     "@radix-ui/react-toggle": "latest",
     "@radix-ui/react-toggle-group": "latest",
     "@radix-ui/react-tooltip": "latest",
+    "@vercel/functions": "^4.0.5",
     "autoprefixer": "^10.4.20",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
@@ -48,8 +61,10 @@
     "geist": "^1.3.1",
     "input-otp": "latest",
     "lucide-react": "^0.454.0",
-    "next": "15.2.4",
+    "next": "15.5.31",
     "next-themes": "latest",
+    "nodemailer": "^10.6.3",
+    "pg": "^8.23.1",
     "react": "^19",
     "react-day-picker": "latest",
     "react-dom": "^19",
@@ -61,6 +76,7 @@
     "tailwind-merge": "^2.5.5",
     "tailwindcss-animate": "^1.0.7",
     "vaul": "latest",
+    "web-push": "4.0.0",
     "zod": "^3.24.1"
   },
   "devDependencies": {

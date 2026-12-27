@@ -1,0 +1,28 @@
+{
+  "reviewedAt": "2026-12-20T20:18:08.416Z",
+  "apiResponsesIntercepted": true,
+  "realBookingsChanged": false,
+  "layouts": [
+    {
+      "name": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "actionsInOneRow": true,
+      "horizontalOverflow": false,
+      "cancellationConfirmationChecked": true
+    },
+    {
+      "name": "phone",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "actionsInOneRow": true,
+      "horizontalOverflow": false,
+      "cancellationConfirmationChecked": true
+    }
+  ],
+  "pageErrors": []
+}

@@ -1,0 +1,14 @@
+{
+  "reviewedAt": "2026-12-20T20:08:24.270Z",
+  "apiResponsesIntercepted": true,
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "selectedTime": "15:37",
+  "checks": [
+    "Opening the scroller brings the selected hour and minute into view",
+    "The popup stays inside the phone viewport"
+  ],
+  "realBookingsChanged": false
+}

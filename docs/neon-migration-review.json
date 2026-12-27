@@ -1,0 +1,20 @@
+{
+  "migratedAt": "2026-12-20T21:33:34.677Z",
+  "destination": "Neon PostgreSQL",
+  "schema": "portfolio",
+  "sourceBackup": ".data/backups/before-neon-import-1797802408938.sqlite",
+  "imported": {
+    "booking_guests": 1,
+    "booking_guest_sessions": 1,
+    "booking_legacy_claims": 1,
+    "bookings": 2,
+    "booking_runtime": 1,
+    "booking_owner_sessions": 0,
+    "booking_push_devices": 1,
+    "booking_alert_outbox": 2,
+    "booking_limits": 2
+  },
+  "allImportedValuesVerified": true,
+  "existingCloudRecordsOverwritten": false,
+  "ownerCredentialsChanged": false
+}

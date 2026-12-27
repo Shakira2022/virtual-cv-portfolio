@@ -1,0 +1,26 @@
+{
+  "checkedAt": "2026-12-21T13:19:34.993Z",
+  "records": "Isolated layout fixture; no real booking changed.",
+  "results": [
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "actionsBelowMessage": true,
+      "outlinedEdit": true,
+      "icons": true,
+      "editAndCancelControlsWork": true
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "actionsBelowMessage": true,
+      "outlinedEdit": true,
+      "icons": true,
+      "editAndCancelControlsWork": true
+    }
+  ]
+}

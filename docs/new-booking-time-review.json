@@ -1,0 +1,12 @@
+{
+  "reviewedAt": "2026-12-20T20:06:12.021Z",
+  "isolatedDatabase": true,
+  "checks": [
+    "First booking accepts an individual minute chosen from the scrolling picker",
+    "Failure restores controls and preserves the chosen minute and typed details",
+    "Retry saves through the real API",
+    "Only Close stays enabled while saving",
+    "Successful booking unlocks the saved-session action"
+  ],
+  "pageErrors": []
+}

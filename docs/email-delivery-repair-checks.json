@@ -1,0 +1,21 @@
+{
+  "checkedAt": "2026-12-26T12:53:19.427Z",
+  "smtpConfigured": true,
+  "workerActive": true,
+  "ownerOnlyEndpoint": true,
+  "crossOriginSendRejected": true,
+  "realTestEmailSentToConfiguredSender": true,
+  "providerAccepted": true,
+  "inboxPlacementVerified": false,
+  "uiStatusVisible": true,
+  "ngrokPublicHttpStatus": 200,
+  "bookingEmailTests": [
+    "SQLite passed",
+    "Neon isolated schema passed"
+  ],
+  "bookingRegressionTests": "Passed",
+  "productionBuild": "Passed",
+  "typeCheck": "Only existing calendar, chart and toast type errors remain",
+  "initialCause": "No running worker; the only request with an email was pending and its requested time had passed.",
+  "existingBookingsChanged": false
+}

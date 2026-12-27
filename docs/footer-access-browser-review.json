@@ -1,0 +1,24 @@
+{
+  "reviewedAt": "2026-12-20T20:32:11.835Z",
+  "isolatedDatabase": true,
+  "realCredentialsChanged": false,
+  "realBookingsChanged": false,
+  "checks": [
+    "Guest and owner controls share the footer; desktop controls align right",
+    "Owner sign-in and its form are absent from project and session sheets",
+    "Owner sign-in uses the same popup as guest access",
+    "Wrong password stays in the popup with an error",
+    "Closing the popup clears the password",
+    "Successful owner sign-in opens Test requests",
+    "Owner account controls reopen review and revoke owner access on sign-out",
+    "Owner sign-out preserves the guest identity and private bookings",
+    "Guest password sign-in still restores private sessions",
+    "Footer and shared popup fit a phone",
+    "Existing owner=1 links open the same popup",
+    "Closing owner access without a guest restores the guest welcome",
+    "Owner sign-in works without creating a guest account",
+    "Remembered owners skip guest entry and can sign out to the welcome",
+    "A delayed pre-login 401 response cannot clear a successful owner sign-in"
+  ],
+  "pageErrors": []
+}

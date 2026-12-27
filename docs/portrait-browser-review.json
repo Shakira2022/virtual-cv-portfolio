@@ -1,0 +1,36 @@
+{
+  "reviewedAt": "2026-12-20T15:07:39.203Z",
+  "asset": "public/muhle-graduation.png",
+  "realBookingsChanged": false,
+  "layouts": [
+    {
+      "name": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "renderedWidth": 400,
+      "renderedHeight": 600,
+      "naturalWidth": 1024,
+      "naturalHeight": 1536,
+      "horizontalOverflow": false,
+      "background": "rgba(0, 0, 0, 0)",
+      "frame": "0px"
+    },
+    {
+      "name": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "renderedWidth": 280,
+      "renderedHeight": 420,
+      "naturalWidth": 1024,
+      "naturalHeight": 1536,
+      "horizontalOverflow": false,
+      "background": "rgba(0, 0, 0, 0)",
+      "frame": "0px"
+    }
+  ],
+  "pageErrors": []
+}

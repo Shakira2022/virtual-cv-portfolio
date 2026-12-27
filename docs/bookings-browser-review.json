@@ -1,0 +1,24 @@
+{
+  "reviewedAt": "2026-12-20T10:31:39.347Z",
+  "gateway": "http://127.0.0.1:3013",
+  "isolatedDatabase": true,
+  "realExternalMessagesSent": false,
+  "checks": [
+    "Production-ready filter with two ready projects and Accom separately labelled in development",
+    "Accom walkthrough and booking transition in the same panel",
+    "Date and time request saved through the API",
+    "Return visit retains saved request",
+    "Visitor isolation and owner authentication",
+    "Cross-origin mutations rejected",
+    "Future session stays locked",
+    "Wrong project stays locked after start time",
+    "Matching running project enables access",
+    "Overlapping session rejected",
+    "Same-address app redirect and return to portfolio",
+    "Portfolio cookies stripped before app forwarding",
+    "Cancellation revokes gateway access",
+    "Owner logout invalidates access",
+    "390px phone view without horizontal overflow"
+  ],
+  "pageErrors": []
+}

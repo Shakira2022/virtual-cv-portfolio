@@ -1,0 +1,19 @@
+{
+  "reviewedAt": "2026-12-21T08:35:55.344Z",
+  "productionBuildPassed": true,
+  "browserChecksPassed": 15,
+  "postgresNotificationAndRollbackChecksPassed": true,
+  "productionGatewayStreamPassed": true,
+  "existingBookingsUnchanged": true,
+  "newTypeErrors": 0,
+  "preExistingTypeErrors": 10,
+  "preExistingTypeErrorFiles": [
+    "components/ui/calendar.tsx",
+    "components/ui/chart.tsx",
+    "use-toast.ts"
+  ],
+  "publicBuildFilesChecked": 38,
+  "serverSecretsInPublicBuild": false,
+  "externalNotificationsSent": false,
+  "temporaryServersStopped": true
+}

@@ -1,0 +1,44 @@
+{
+  "reviewedAt": "2026-12-20T20:52:32.958Z",
+  "apiResponsesIntercepted": true,
+  "realBookingsChanged": false,
+  "layouts": [
+    {
+      "name": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "centerOffsetsPx": {
+        "heading": -0.01,
+        "description": -0.01,
+        "navigation": 0,
+        "name": -0.01,
+        "accountLabel": -0.01,
+        "primaryLabel": 0,
+        "signOut": -0.01,
+        "horizontalOverflow": false
+      },
+      "inputTextAlign": "center"
+    },
+    {
+      "name": "phone",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "centerOffsetsPx": {
+        "heading": -0.01,
+        "description": -0.01,
+        "navigation": 0,
+        "name": -0.01,
+        "accountLabel": -0.01,
+        "primaryLabel": 0,
+        "signOut": -0.01,
+        "horizontalOverflow": false
+      },
+      "inputTextAlign": "center"
+    }
+  ],
+  "pageErrors": []
+}

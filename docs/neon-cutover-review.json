@@ -1,0 +1,17 @@
+{
+  "reviewedAt": "2026-12-20T21:35:04.756Z",
+  "activeBackend": "Neon PostgreSQL",
+  "existingBookingsVerified": 2,
+  "ownerPasswordUnchanged": true,
+  "existingBookingFieldsUnchanged": true,
+  "privateEnvironmentFileGitIgnored": true,
+  "ownerNotificationDevicesPreserved": 1,
+  "anonymousBookingIsolation": true,
+  "ownerLoginAndRevocation": true,
+  "localPortfolioGatewayAvailable": true,
+  "publicBuildFilesChecked": 37,
+  "serverSecretsInPublicBuild": false,
+  "productionBuildPassed": true,
+  "uiChanged": false,
+  "vercelDeploymentMade": false
+}

@@ -1,0 +1,26 @@
+{
+  "checkedAt": "2026-12-26T12:55:39.122Z",
+  "originalPhotoUnchanged": true,
+  "results": [
+    {
+      "mode": "desktop-slow",
+      "passed": true
+    },
+    {
+      "mode": "phone-slow",
+      "passed": true
+    },
+    {
+      "mode": "instant",
+      "passed": true
+    },
+    {
+      "mode": "error",
+      "passed": true
+    },
+    {
+      "mode": "reduced-motion",
+      "passed": true
+    }
+  ]
+}

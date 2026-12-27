@@ -1,0 +1,2739 @@
+{
+  "capturedAt": "2026-12-20T08:42:29.667Z",
+  "provenance": "Controlled local event submissions to the real SOC service. Detection, Neo4j storage/retrieval, and model generation ran locally. These are not production incidents.",
+  "health": {
+    "service": "soc-service",
+    "status": "healthy",
+    "neo4j": "connected",
+    "localLlm": {
+      "provider": "Ollama",
+      "enabled": true,
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "baseUrlConfigured": true
+    },
+    "events": 21,
+    "alerts": 4,
+    "timestamp": "2026-12-20T08:38:22.327Z"
+  },
+  "created": [],
+  "alerts": {
+    "source": "neo4j",
+    "count": 4,
+    "alerts": [
+      {
+        "alertId": "alert-fa9f157d-35ce-4c8c-870a-ecb0ea065c88",
+        "timestamp": "2026-12-20T08:35:32.233Z",
+        "ruleName": "Repeated Admin Endpoint Denials",
+        "severity": "MEDIUM",
+        "status": "OPEN",
+        "description": "3 denied requests to administrative endpoints for the same user or source within five minutes.",
+        "affectedService": "access-service",
+        "affectedUser": "portfolio-account-b",
+        "affectedEntity": "/api/access/validate",
+        "recommendedAction": "Review the user role and requested administrative resource, confirm the access policy, and block the source if probing is unauthorised.",
+        "incidentId": "incident-d7578511-b1d1-45e2-a1a3-7ce96340332c",
+        "correlatedAlertIds": [
+          "alert-6eb65278-e26e-4615-8dd0-68d37d3e72bc",
+          "alert-8dc27611-aae0-42a1-9e9f-51baffd02b1d"
+        ],
+        "resolvedAt": null,
+        "relatedEvents": [
+          "evt-a6bbc37a-c1d7-4c52-aaf8-777169ab7563",
+          "evt-b694c84c-020e-4b41-81cb-04d71fd60802",
+          "evt-37a409bc-b060-46fd-bc11-b040e6ceced4"
+        ]
+      },
+      {
+        "alertId": "alert-6eb65278-e26e-4615-8dd0-68d37d3e72bc",
+        "timestamp": "2026-12-20T08:35:32.230Z",
+        "ruleName": "Repeated Unauthorised Access",
+        "severity": "MEDIUM",
+        "status": "OPEN",
+        "description": "3 unauthorised responses for the same user or source IP within five minutes.",
+        "affectedService": "access-service",
+        "affectedUser": "portfolio-account-b",
+        "affectedEntity": "/api/access/validate",
+        "recommendedAction": "Review the user role and access logs; block abusive sources if appropriate and verify endpoint access policy.",
+        "incidentId": "incident-d7578511-b1d1-45e2-a1a3-7ce96340332c",
+        "correlatedAlertIds": [
+          "alert-8dc27611-aae0-42a1-9e9f-51baffd02b1d",
+          "alert-fa9f157d-35ce-4c8c-870a-ecb0ea065c88"
+        ],
+        "resolvedAt": null,
+        "relatedEvents": [
+          "evt-b694c84c-020e-4b41-81cb-04d71fd60802",
+          "evt-a6bbc37a-c1d7-4c52-aaf8-777169ab7563",
+          "evt-37a409bc-b060-46fd-bc11-b040e6ceced4"
+        ]
+      },
+      {
+        "alertId": "alert-8dc27611-aae0-42a1-9e9f-51baffd02b1d",
+        "timestamp": "2026-12-20T08:35:32.137Z",
+        "ruleName": "Repeated Admin Endpoint Denials",
+        "severity": "MEDIUM",
+        "status": "OPEN",
+        "description": "2 denied requests to administrative endpoints for the same user or source within five minutes.",
+        "affectedService": "access-service",
+        "affectedUser": "portfolio-account-b",
+        "affectedEntity": "/api/access/validate",
+        "recommendedAction": "Review the user role and requested administrative resource, confirm the access policy, and block the source if probing is unauthorised.",
+        "incidentId": "incident-d7578511-b1d1-45e2-a1a3-7ce96340332c",
+        "correlatedAlertIds": [],
+        "resolvedAt": null,
+        "relatedEvents": [
+          "evt-37a409bc-b060-46fd-bc11-b040e6ceced4",
+          "evt-a6bbc37a-c1d7-4c52-aaf8-777169ab7563"
+        ]
+      },
+      {
+        "alertId": "alert-9f17dd2c-1ec8-4a6a-bcaf-f1692c1fe6e8",
+        "timestamp": "2026-12-20T08:35:32.001Z",
+        "ruleName": "Multiple Failed Logins",
+        "severity": "HIGH",
+        "status": "OPEN",
+        "description": "5 failed login attempts for the same user or source IP within five minutes.",
+        "affectedService": "user-service",
+        "affectedUser": "portfolio-account-a",
+        "affectedEntity": "/api/auth/login",
+        "recommendedAction": "Temporarily block or rate-limit the source, verify account ownership, and require password reset/MFA review.",
+        "incidentId": "incident-3a820421-3020-4d48-9783-bdcc0a853ca1",
+        "correlatedAlertIds": [],
+        "resolvedAt": null,
+        "relatedEvents": [
+          "evt-e41355d4-8211-468e-8962-0104a9c28250",
+          "evt-d4bb96d8-bc2e-42c6-999d-2dd06d2cdd29",
+          "evt-da192bab-2e79-4989-bd24-5260739b2636",
+          "evt-4b6e3a35-fb32-49de-9ef8-f184b79c1dd9",
+          "evt-70a27afa-8743-4d9e-9b42-7aa8d73d9e2a"
+        ]
+      }
+    ]
+  },
+  "questions": [
+    "Why was alert alert-9f17dd2c-1ec8-4a6a-bcaf-f1692c1fe6e8 created, and what should be checked next?",
+    "Which controls can mitigate the threats behind the current alerts?",
+    "Which services are downstream of the API Gateway and would be affected if it failed?"
+  ],
+  "answers": [
+    {
+      "question": "Why was alert alert-9f17dd2c-1ec8-4a6a-bcaf-f1692c1fe6e8 created, and what should be checked next?",
+      "answer": "**Why the alert was created**  \nAlert `alert-9f17dd2c-1ec8-4a6a-bcaf-f1692c1fe6e8` was created because the rule \"Multiple Failed Logins\" detected five failed login attempts for the same user (`portfolio-account-a`) and source IP (`192.0.2.41`) within five minutes.\n\n**Likely cause**  \nThe likely cause is a credential attack, specifically password guessing, as the repeated failed authentication attempts suggest an automated or brute-force attempt to gain access to the user account. This is supported by the MITRE ATT&CK technique T1110.001.\n\n**Why it matters**  \nThe alert matters because it indicates a potential unauthorized access attempt targeting a user account, which could lead to data exposure or system compromise if not addressed promptly.\n\n**Linked evidence**  \nFive failed login events (event IDs) occurred within a short timeframe, all targeting `/api/auth/login` with status code 401 and originating from the same IP.\n\n**What to check next**  \nVerify account ownership of `portfolio-account-a`, assess whether the source IP (`192.0.2.41`) is legitimate, and confirm if multi-factor authentication (MFA) is enforced. Also, validate whether the password reset procedure has been triggered.",
+      "answerSource": "local-llm",
+      "llmModel": "qwen3:4b-instruct-2507-q4_K_M",
+      "retrievalMethod": "Cypher-based GraphRAG: Neo4j retrieved the evidence and the local Ollama model qwen3:4b-instruct-2507-q4_K_M generated the answer from those rows.",
+      "queryUsed": "Latest alert investigation",
+      "cypher": "\n    MATCH (a:Alert)\n    WHERE a.alertId = 'alert-9f17dd2c-1ec8-4a6a-bcaf-f1692c1fe6e8'\n    WITH a ORDER BY a.timestamp DESC LIMIT 1\n    OPTIONAL MATCH (a)-[:AFFECTS]->(s:Service)\n    OPTIONAL MATCH (a)-[:INDICATES]->(t:Threat)\n    OPTIONAL MATCH (e:Event)-[:CREATED_ALERT]->(a)\n    OPTIONAL MATCH (c:Control)-[:MITIGATES]->(t)\n    OPTIONAL MATCH (d:Document)-[:SUPPORTS_RESPONSE_TO]->(t)\n    RETURN a.timestamp AS timestamp, a.alertId AS alertId, a.ruleName AS ruleName,\n      a.severity AS severity, a.status AS status, a.description AS description,\n      a.recommendedAction AS recommendedAction, a.affectedUser AS userId,\n      coalesce(s.name, a.affectedService) AS service, t.name AS threat,\n      collect(DISTINCT c.name) AS controls, collect(DISTINCT e.eventId) AS eventIds,\n      collect(DISTINCT CASE WHEN e IS NULL THEN null ELSE {\n        eventId: e.eventId, timestamp: e.timestamp, eventType: e.eventType,\n        serviceName: e.serviceName, severity: e.severity, userId: e.userId,\n        sourceIp: e.sourceIp, endpoint: e.endpoint, statusCode: e.statusCode,\n        message: e.message\n      } END) AS relatedEventRecords,\n      collect(DISTINCT d.name) AS documents",
+      "parameterizedCypher": "\n    MATCH (a:Alert)\n    WHERE $alertId IS NULL OR a.alertId = $alertId\n    WITH a ORDER BY a.timestamp DESC LIMIT 1\n    OPTIONAL MATCH (a)-[:AFFECTS]->(s:Service)\n    OPTIONAL MATCH (a)-[:INDICATES]->(t:Threat)\n    OPTIONAL MATCH (e:Event)-[:CREATED_ALERT]->(a)\n    OPTIONAL MATCH (c:Control)-[:MITIGATES]->(t)\n    OPTIONAL MATCH (d:Document)-[:SUPPORTS_RESPONSE_TO]->(t)\n    RETURN a.timestamp AS timestamp, a.alertId AS alertId, a.ruleName AS ruleName,\n      a.severity AS severity, a.status AS status, a.description AS description,\n      a.recommendedAction AS recommendedAction, a.affectedUser AS userId,\n      coalesce(s.name, a.affectedService) AS service, t.name AS threat,\n      collect(DISTINCT c.name) AS controls, collect(DISTINCT e.eventId) AS eventIds,\n      collect(DISTINCT CASE WHEN e IS NULL THEN null ELSE {\n        eventId: e.eventId, timestamp: e.timestamp, eventType: e.eventType,\n        serviceName: e.serviceName, severity: e.severity, userId: e.userId,\n        sourceIp: e.sourceIp, endpoint: e.endpoint, statusCode: e.statusCode,\n        message: e.message\n      } END) AS relatedEventRecords,\n      collect(DISTINCT d.name) AS documents",
+      "queryParameters": {
+        "alertId": "alert-9f17dd2c-1ec8-4a6a-bcaf-f1692c1fe6e8"
+      },
+      "investigationTarget": {
+        "alertId": "alert-9f17dd2c-1ec8-4a6a-bcaf-f1692c1fe6e8"
+      },
+      "browserCypher": "MATCH p=(a:Alert {alertId: 'alert-9f17dd2c-1ec8-4a6a-bcaf-f1692c1fe6e8'})-[*1..2]-(connected)\nRETURN p",
+      "evidence": {
+        "retrievedNodes": [
+          {
+            "label": "Alert",
+            "id": "alert-9f17dd2c-1ec8-4a6a-bcaf-f1692c1fe6e8",
+            "properties": {
+              "timestamp": "2026-12-20T08:35:32.001Z",
+              "ruleName": "Multiple Failed Logins",
+              "severity": "HIGH",
+              "status": "OPEN",
+              "description": "5 failed login attempts for the same user or source IP within five minutes.",
+              "recommendedAction": "Temporarily block or rate-limit the source, verify account ownership, and require password reset/MFA review."
+            }
+          },
+          {
+            "label": "Service",
+            "id": "user-service",
+            "properties": {}
+          },
+          {
+            "label": "Threat",
+            "id": "Credential Attack",
+            "properties": {}
+          },
+          {
+            "label": "User",
+            "id": "portfolio-account-a",
+            "properties": {}
+          },
+          {
+            "label": "Event",
+            "id": "evt-e41355d4-8211-468e-8962-0104a9c28250",
+            "properties": {
+              "severity": "MEDIUM",
+              "eventId": "evt-e41355d4-8211-468e-8962-0104a9c28250",
+              "endpoint": "/api/auth/login",
+              "sourceIp": "192.0.2.41",
+              "eventType": "FAILED_LOGIN",
+              "serviceName": "user-service",
+              "message": "Authentication request was rejected because the supplied credentials were not accepted.",
+              "userId": "portfolio-account-a",
+              "statusCode": 401,
+              "timestamp": "2026-12-20T08:35:31.888Z"
+            }
+          },
+          {
+            "label": "Endpoint",
+            "id": "/api/auth/login",
+            "properties": {
+              "path": "/api/auth/login"
+            }
+          },
+          {
+            "label": "Event",
+            "id": "evt-d4bb96d8-bc2e-42c6-999d-2dd06d2cdd29",
+            "properties": {
+              "severity": "MEDIUM",
+              "eventId": "evt-d4bb96d8-bc2e-42c6-999d-2dd06d2cdd29",
+              "endpoint": "/api/auth/login",
+              "sourceIp": "192.0.2.41",
+              "eventType": "FAILED_LOGIN",
+              "serviceName": "user-service",
+              "message": "Authentication request was rejected because the supplied credentials were not accepted.",
+              "userId": "portfolio-account-a",
+              "statusCode": 401,
+              "timestamp": "2026-12-20T08:35:31.516Z"
+            }
+          },
+          {
+            "label": "Event",
+            "id": "evt-da192bab-2e79-4989-bd24-5260739b2636",
+            "properties": {
+              "severity": "MEDIUM",
+              "eventId": "evt-da192bab-2e79-4989-bd24-5260739b2636",
+              "endpoint": "/api/auth/login",
+              "sourceIp": "192.0.2.41",
+              "eventType": "FAILED_LOGIN",
+              "serviceName": "user-service",
+              "message": "Authentication request was rejected because the supplied credentials were not accepted.",
+              "userId": "portfolio-account-a",
+              "statusCode": 401,
+              "timestamp": "2026-12-20T08:35:31.926Z"
+            }
+          },
+          {
+            "label": "Event",
+            "id": "evt-4b6e3a35-fb32-49de-9ef8-f184b79c1dd9",
+            "properties": {
+              "severity": "MEDIUM",
+              "eventId": "evt-4b6e3a35-fb32-49de-9ef8-f184b79c1dd9",
+              "endpoint": "/api/auth/login",
+              "sourceIp": "192.0.2.41",
+              "eventType": "FAILED_LOGIN",
+              "serviceName": "user-service",
+              "message": "Authentication request was rejected because the supplied credentials were not accepted.",
+              "userId": "portfolio-account-a",
+              "statusCode": 401,
+              "timestamp": "2026-12-20T08:35:31.968Z"
+            }
+          },
+          {
+            "label": "Event",
+            "id": "evt-70a27afa-8743-4d9e-9b42-7aa8d73d9e2a",
+            "properties": {
+              "severity": "MEDIUM",
+              "eventId": "evt-70a27afa-8743-4d9e-9b42-7aa8d73d9e2a",
+              "endpoint": "/api/auth/login",
+              "sourceIp": "192.0.2.41",
+              "eventType": "FAILED_LOGIN",
+              "serviceName": "user-service",
+              "message": "Authentication request was rejected because the supplied credentials were not accepted.",
+              "userId": "portfolio-account-a",
+              "statusCode": 401,
+              "timestamp": "2026-12-20T08:35:31.845Z"
+            }
+          },
+          {
+            "label": "Control",
+            "id": "Password Reset Procedure",
+            "properties": {}
+          },
+          {
+            "label": "Control",
+            "id": "Multi-Factor Authentication",
+            "properties": {}
+          },
+          {
+            "label": "Control",
+            "id": "Account Lockout",
+            "properties": {}
+          },
+          {
+            "label": "Document",
+            "id": "MITRE ATT&CK Password Guessing (T1110.001)",
+            "properties": {}
+          },
+          {
+            "label": "Document",
+            "id": "RVAS Incident Response Procedure",
+            "properties": {}
+          }
+        ],
+        "retrievedRelationships": [
+          {
+            "from": {
+              "label": "Alert",
+              "id": "alert-9f17dd2c-1ec8-4a6a-bcaf-f1692c1fe6e8"
+            },
+            "type": "AFFECTS",
+            "to": {
+              "label": "Service",
+              "id": "user-service"
+            }
+          },
+          {
+            "from": {
+              "label": "Alert",
+              "id": "alert-9f17dd2c-1ec8-4a6a-bcaf-f1692c1fe6e8"
+            },
+            "type": "INDICATES",
+            "to": {
+              "label": "Threat",
+              "id": "Credential Attack"
+            }
+          },
+          {
+            "from": {
+              "label": "User",
+              "id": "portfolio-account-a"
+            },
+            "type": "ASSOCIATED_WITH",
+            "to": {
+              "label": "Alert",
+              "id": "alert-9f17dd2c-1ec8-4a6a-bcaf-f1692c1fe6e8"
+            }
+          },
+          {
+            "from": {
+              "label": "Event",
+              "id": "evt-e41355d4-8211-468e-8962-0104a9c28250"
+            },
+            "type": "CREATED_ALERT",
+            "to": {
+              "label": "Alert",
+              "id": "alert-9f17dd2c-1ec8-4a6a-bcaf-f1692c1fe6e8"
+            }
+          },
+          {
+            "from": {
+              "label": "User",
+              "id": "portfolio-account-a"
+            },
+            "type": "TRIGGERED",
+            "to": {
+              "label": "Event",
+              "id": "evt-e41355d4-8211-468e-8962-0104a9c28250"
+            }
+          },
+          {
+            "from": {
+              "label": "Event",
+              "id": "evt-e41355d4-8211-468e-8962-0104a9c28250"
+            },
+            "type": "GENERATED_BY",
+            "to": {
+              "label": "Service",
+              "id": "user-service"
+            }
+          },
+          {
+            "from": {
+              "label": "Event",
+              "id": "evt-e41355d4-8211-468e-8962-0104a9c28250"
+            },
+            "type": "TARGETED",
+            "to": {
+              "label": "Endpoint",
+              "id": "/api/auth/login"
+            }
+          },
+          {
+            "from": {
+              "label": "Event",
+              "id": "evt-d4bb96d8-bc2e-42c6-999d-2dd06d2cdd29"
+            },
+            "type": "CREATED_ALERT",
+            "to": {
+              "label": "Alert",
+              "id": "alert-9f17dd2c-1ec8-4a6a-bcaf-f1692c1fe6e8"
+            }
+          },
+          {
+            "from": {
+              "label": "User",
+              "id": "portfolio-account-a"
+            },
+            "type": "TRIGGERED",
+            "to": {
+              "label": "Event",
+              "id": "evt-d4bb96d8-bc2e-42c6-999d-2dd06d2cdd29"
+            }
+          },
+          {
+            "from": {
+              "label": "Event",
+              "id": "evt-d4bb96d8-bc2e-42c6-999d-2dd06d2cdd29"
+            },
+            "type": "GENERATED_BY",
+            "to": {
+              "label": "Service",
+              "id": "user-service"
+            }
+          },
+          {
+            "from": {
+              "label": "Event",
+              "id": "evt-d4bb96d8-bc2e-42c6-999d-2dd06d2cdd29"
+            },
+            "type": "TARGETED",
+            "to": {
+              "label": "Endpoint",
+              "id": "/api/auth/login"
+            }
+          },
+          {
+            "from": {
+              "label": "Event",
+              "id": "evt-da192bab-2e79-4989-bd24-5260739b2636"
+            },
+            "type": "CREATED_ALERT",
+            "to": {
+              "label": "Alert",
+              "id": "alert-9f17dd2c-1ec8-4a6a-bcaf-f1692c1fe6e8"
+            }
+          },
+          {
+            "from": {
+              "label": "User",
+              "id": "portfolio-account-a"
+            },
+            "type": "TRIGGERED",
+            "to": {
+              "label": "Event",
+              "id": "evt-da192bab-2e79-4989-bd24-5260739b2636"
+            }
+          },
+          {
+            "from": {
+              "label": "Event",
+              "id": "evt-da192bab-2e79-4989-bd24-5260739b2636"
+            },
+            "type": "GENERATED_BY",
+            "to": {
+              "label": "Service",
+              "id": "user-service"
+            }
+          },
+          {
+            "from": {
+              "label": "Event",
+              "id": "evt-da192bab-2e79-4989-bd24-5260739b2636"
+            },
+            "type": "TARGETED",
+            "to": {
+              "label": "Endpoint",
+              "id": "/api/auth/login"
+            }
+          },
+          {
+            "from": {
+              "label": "Event",
+              "id": "evt-4b6e3a35-fb32-49de-9ef8-f184b79c1dd9"
+            },
+            "type": "CREATED_ALERT",
+            "to": {
+              "label": "Alert",
+              "id": "alert-9f17dd2c-1ec8-4a6a-bcaf-f1692c1fe6e8"
+            }
+          },
+          {
+            "from": {
+              "label": "User",
+              "id": "portfolio-account-a"
+            },
+            "type": "TRIGGERED",
+            "to": {
+              "label": "Event",
+              "id": "evt-4b6e3a35-fb32-49de-9ef8-f184b79c1dd9"
+            }
+          },
+          {
+            "from": {
+              "label": "Event",
+              "id": "evt-4b6e3a35-fb32-49de-9ef8-f184b79c1dd9"
+            },
+            "type": "GENERATED_BY",
+            "to": {
+              "label": "Service",
+              "id": "user-service"
+            }
+          },
+          {
+            "from": {
+              "label": "Event",
+              "id": "evt-4b6e3a35-fb32-49de-9ef8-f184b79c1dd9"
+            },
+            "type": "TARGETED",
+            "to": {
+              "label": "Endpoint",
+              "id": "/api/auth/login"
+            }
+          },
+          {
+            "from": {
+              "label": "Event",
+              "id": "evt-70a27afa-8743-4d9e-9b42-7aa8d73d9e2a"
+            },
+            "type": "CREATED_ALERT",
+            "to": {
+              "label": "Alert",
+              "id": "alert-9f17dd2c-1ec8-4a6a-bcaf-f1692c1fe6e8"
+            }
+          },
+          {
+            "from": {
+              "label": "User",
+              "id": "portfolio-account-a"
+            },
+            "type": "TRIGGERED",
+            "to": {
+              "label": "Event",
+              "id": "evt-70a27afa-8743-4d9e-9b42-7aa8d73d9e2a"
+            }
+          },
+          {
+            "from": {
+              "label": "Event",
+              "id": "evt-70a27afa-8743-4d9e-9b42-7aa8d73d9e2a"
+            },
+            "type": "GENERATED_BY",
+            "to": {
+              "label": "Service",
+              "id": "user-service"
+            }
+          },
+          {
+            "from": {
+              "label": "Event",
+              "id": "evt-70a27afa-8743-4d9e-9b42-7aa8d73d9e2a"
+            },
+            "type": "TARGETED",
+            "to": {
+              "label": "Endpoint",
+              "id": "/api/auth/login"
+            }
+          },
+          {
+            "from": {
+              "label": "Control",
+              "id": "Password Reset Procedure"
+            },
+            "type": "MITIGATES",
+            "to": {
+              "label": "Threat",
+              "id": "Credential Attack"
+            }
+          },
+          {
+            "from": {
+              "label": "Control",
+              "id": "Multi-Factor Authentication"
+            },
+            "type": "MITIGATES",
+            "to": {
+              "label": "Threat",
+              "id": "Credential Attack"
+            }
+          },
+          {
+            "from": {
+              "label": "Control",
+              "id": "Account Lockout"
+            },
+            "type": "MITIGATES",
+            "to": {
+              "label": "Threat",
+              "id": "Credential Attack"
+            }
+          },
+          {
+            "from": {
+              "label": "Document",
+              "id": "MITRE ATT&CK Password Guessing (T1110.001)"
+            },
+            "type": "SUPPORTS_RESPONSE_TO",
+            "to": {
+              "label": "Threat",
+              "id": "Credential Attack"
+            }
+          },
+          {
+            "from": {
+              "label": "Document",
+              "id": "RVAS Incident Response Procedure"
+            },
+            "type": "SUPPORTS_RESPONSE_TO",
+            "to": {
+              "label": "Threat",
+              "id": "Credential Attack"
+            }
+          }
+        ],
+        "structuredEvidence": {
+          "retrievedRelationships": [
+            "AFFECTS",
+            "INDICATES",
+            "ASSOCIATED_WITH",
+            "CREATED_ALERT",
+            "TRIGGERED",
+            "GENERATED_BY",
+            "TARGETED",
+            "MITIGATES",
+            "SUPPORTS_RESPONSE_TO"
+          ],
+          "alertId": "alert-9f17dd2c-1ec8-4a6a-bcaf-f1692c1fe6e8",
+          "rule": "Multiple Failed Logins",
+          "description": "5 failed login attempts for the same user or source IP within five minutes.",
+          "severity": "HIGH",
+          "service": "user-service",
+          "threat": "Credential Attack",
+          "events": [
+            "evt-e41355d4-8211-468e-8962-0104a9c28250",
+            "evt-d4bb96d8-bc2e-42c6-999d-2dd06d2cdd29",
+            "evt-da192bab-2e79-4989-bd24-5260739b2636",
+            "evt-4b6e3a35-fb32-49de-9ef8-f184b79c1dd9",
+            "evt-70a27afa-8743-4d9e-9b42-7aa8d73d9e2a"
+          ],
+          "endpoints": [],
+          "controls": [
+            "Password Reset Procedure",
+            "Multi-Factor Authentication",
+            "Account Lockout"
+          ],
+          "procedures": [
+            "MITRE ATT&CK Password Guessing (T1110.001)",
+            "RVAS Incident Response Procedure"
+          ],
+          "requestedTarget": {
+            "alertId": "alert-9f17dd2c-1ec8-4a6a-bcaf-f1692c1fe6e8"
+          }
+        },
+        "sourceDocuments": [
+          {
+            "name": "MITRE ATT&CK Password Guessing (T1110.001)",
+            "retrievedFrom": "Neo4j graph relationship to the retrieved threat"
+          },
+          {
+            "name": "RVAS Incident Response Procedure",
+            "retrievedFrom": "Neo4j graph relationship to the retrieved threat"
+          }
+        ],
+        "rowCount": 1,
+        "source": "Neo4j knowledge graph",
+        "confidence": "Evidence rows were returned by Neo4j. The local LLM was grounded in those rows; verify the displayed evidence for the supporting records.",
+        "retrievalExplanation": "Question mapped to the predefined query “Latest alert investigation”. Nodes, relationships and source documents shown below are derived from the returned Neo4j records. Answer generation: local-llm; model: qwen3:4b-instruct-2507-q4_K_M. Answer generated by the local Ollama model qwen3:4b-instruct-2507-q4_K_M using retrieved Neo4j rows.",
+        "retrievedRows": [
+          {
+            "timestamp": "2026-12-20T08:35:32.001Z",
+            "alertId": "alert-9f17dd2c-1ec8-4a6a-bcaf-f1692c1fe6e8",
+            "ruleName": "Multiple Failed Logins",
+            "severity": "HIGH",
+            "status": "OPEN",
+            "description": "5 failed login attempts for the same user or source IP within five minutes.",
+            "recommendedAction": "Temporarily block or rate-limit the source, verify account ownership, and require password reset/MFA review.",
+            "userId": "portfolio-account-a",
+            "service": "user-service",
+            "threat": "Credential Attack",
+            "controls": [
+              "Password Reset Procedure",
+              "Multi-Factor Authentication",
+              "Account Lockout"
+            ],
+            "eventIds": [
+              "evt-e41355d4-8211-468e-8962-0104a9c28250",
+              "evt-d4bb96d8-bc2e-42c6-999d-2dd06d2cdd29",
+              "evt-da192bab-2e79-4989-bd24-5260739b2636",
+              "evt-4b6e3a35-fb32-49de-9ef8-f184b79c1dd9",
+              "evt-70a27afa-8743-4d9e-9b42-7aa8d73d9e2a"
+            ],
+            "relatedEventRecords": [
+              {
+                "severity": "MEDIUM",
+                "eventId": "evt-e41355d4-8211-468e-8962-0104a9c28250",
+                "endpoint": "/api/auth/login",
+                "sourceIp": "192.0.2.41",
+                "eventType": "FAILED_LOGIN",
+                "serviceName": "user-service",
+                "message": "Authentication request was rejected because the supplied credentials were not accepted.",
+                "userId": "portfolio-account-a",
+                "statusCode": 401,
+                "timestamp": "2026-12-20T08:35:31.888Z"
+              },
+              {
+                "severity": "MEDIUM",
+                "eventId": "evt-d4bb96d8-bc2e-42c6-999d-2dd06d2cdd29",
+                "endpoint": "/api/auth/login",
+                "sourceIp": "192.0.2.41",
+                "eventType": "FAILED_LOGIN",
+                "serviceName": "user-service",
+                "message": "Authentication request was rejected because the supplied credentials were not accepted.",
+                "userId": "portfolio-account-a",
+                "statusCode": 401,
+                "timestamp": "2026-12-20T08:35:31.516Z"
+              },
+              {
+                "severity": "MEDIUM",
+                "eventId": "evt-da192bab-2e79-4989-bd24-5260739b2636",
+                "endpoint": "/api/auth/login",
+                "sourceIp": "192.0.2.41",
+                "eventType": "FAILED_LOGIN",
+                "serviceName": "user-service",
+                "message": "Authentication request was rejected because the supplied credentials were not accepted.",
+                "userId": "portfolio-account-a",
+                "statusCode": 401,
+                "timestamp": "2026-12-20T08:35:31.926Z"
+              },
+              {
+                "severity": "MEDIUM",
+                "eventId": "evt-4b6e3a35-fb32-49de-9ef8-f184b79c1dd9",
+                "endpoint": "/api/auth/login",
+                "sourceIp": "192.0.2.41",
+                "eventType": "FAILED_LOGIN",
+                "serviceName": "user-service",
+                "message": "Authentication request was rejected because the supplied credentials were not accepted.",
+                "userId": "portfolio-account-a",
+                "statusCode": 401,
+                "timestamp": "2026-12-20T08:35:31.968Z"
+              },
+              {
+                "severity": "MEDIUM",
+                "eventId": "evt-70a27afa-8743-4d9e-9b42-7aa8d73d9e2a",
+                "endpoint": "/api/auth/login",
+                "sourceIp": "192.0.2.41",
+                "eventType": "FAILED_LOGIN",
+                "serviceName": "user-service",
+                "message": "Authentication request was rejected because the supplied credentials were not accepted.",
+                "userId": "portfolio-account-a",
+                "statusCode": 401,
+                "timestamp": "2026-12-20T08:35:31.845Z"
+              }
+            ],
+            "documents": [
+              "MITRE ATT&CK Password Guessing (T1110.001)",
+              "RVAS Incident Response Procedure"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question": "Which controls can mitigate the threats behind the current alerts?",
+      "answer": "**Question Type: Alert Investigation**\n\nThe retrieved rows show that specific controls can mitigate threats associated with current alerts. For instance, the threat \"Unauthorised Access\" (linked to alerts `alert-8dc27611-aae0-42a1-9e9f-51baffd02b1d`, `alert-fa9f157d-35ce-4c8c-870a-ecb0ea065c88`, and `alert-6eb65278-e26e-4615-8dd0-68d37d3e72bc`) is mitigated by \"Access Log Review\", \"Least Privilege\", and \"Role-Based Access Control\". Similarly, \"Credential Attack\" (linked to alert `alert-9f17dd2c-1ec8-4a6a-bcaf-f1692c1fe6e8`) is mitigated by the same controls. The threat \"Account Takeover\" is mitigated by \"Password Reset Procedure\", \"Multi-Factor Authentication\", and \"Account Lockout\". \n\n**Recommendations**:\n1. Enforce Multi-Factor Authentication for all user accounts to reduce risk of account takeover.\n2. Implement and audit the Password Reset Procedure to ensure secure credential recovery.\n3. Apply Least Privilege and Role-Based Access Control policies to limit access to sensitive systems.\n4. Review access logs regularly to detect anomalous activity, especially for high-risk alerts.\n\nThese controls are supported by the \"RVAS Incident Response Procedure\" document, which provides operational guidance. The graph does not specify which threats are currently active or which controls are implemented.",
+      "answerSource": "local-llm",
+      "llmModel": "qwen3:4b-instruct-2507-q4_K_M",
+      "retrievalMethod": "Cypher-based GraphRAG: Neo4j retrieved the evidence and the local Ollama model qwen3:4b-instruct-2507-q4_K_M generated the answer from those rows.",
+      "queryUsed": "Controls for alerts and threats",
+      "cypher": "\n    MATCH (c:Control)-[:MITIGATES]->(t:Threat)\n    OPTIONAL MATCH (a:Alert)-[:INDICATES]->(t)\n    OPTIONAL MATCH (d:Document)-[:SUPPORTS_RESPONSE_TO]->(t)\n    RETURN t.name AS threat, collect(DISTINCT a.alertId) AS alertIds,\n      collect(DISTINCT c.name) AS controls,\n      collect(DISTINCT d.name) AS documents\n    ORDER BY threat",
+      "parameterizedCypher": "\n    MATCH (c:Control)-[:MITIGATES]->(t:Threat)\n    OPTIONAL MATCH (a:Alert)-[:INDICATES]->(t)\n    OPTIONAL MATCH (d:Document)-[:SUPPORTS_RESPONSE_TO]->(t)\n    RETURN t.name AS threat, collect(DISTINCT a.alertId) AS alertIds,\n      collect(DISTINCT c.name) AS controls,\n      collect(DISTINCT d.name) AS documents\n    ORDER BY threat",
+      "queryParameters": {},
+      "investigationTarget": {},
+      "browserCypher": "MATCH p=(c:Control)-[:MITIGATES]->(t:Threat)\nRETURN p",
+      "evidence": {
+        "retrievedNodes": [
+          {
+            "label": "Threat",
+            "id": "Account Takeover",
+            "properties": {}
+          },
+          {
+            "label": "Control",
+            "id": "Password Reset Procedure",
+            "properties": {}
+          },
+          {
+            "label": "Control",
+            "id": "Multi-Factor Authentication",
+            "properties": {}
+          },
+          {
+            "label": "Control",
+            "id": "Account Lockout",
+            "properties": {}
+          },
+          {
+            "label": "Document",
+            "id": "RVAS Incident Response Procedure",
+            "properties": {}
+          },
+          {
+            "label": "Threat",
+            "id": "Credential Attack",
+            "properties": {}
+          },
+          {
+            "label": "Document",
+            "id": "MITRE ATT&CK Password Guessing (T1110.001)",
+            "properties": {}
+          },
+          {
+            "label": "Threat",
+            "id": "Data Exfiltration",
+            "properties": {}
+          },
+          {
+            "label": "Control",
+            "id": "Data Loss Prevention",
+            "properties": {}
+          },
+          {
+            "label": "Control",
+            "id": "Access Log Review",
+            "properties": {}
+          },
+          {
+            "label": "Control",
+            "id": "Least Privilege",
+            "properties": {}
+          },
+          {
+            "label": "Threat",
+            "id": "Privilege Escalation",
+            "properties": {}
+          },
+          {
+            "label": "Control",
+            "id": "Role-Based Access Control",
+            "properties": {}
+          },
+          {
+            "label": "Threat",
+            "id": "Reconnaissance",
+            "properties": {}
+          },
+          {
+            "label": "Control",
+            "id": "Rate Limiting",
+            "properties": {}
+          },
+          {
+            "label": "Threat",
+            "id": "Service Availability Threat",
+            "properties": {}
+          },
+          {
+            "label": "Control",
+            "id": "Dependency Resilience",
+            "properties": {}
+          },
+          {
+            "label": "Control",
+            "id": "Incident Response",
+            "properties": {}
+          },
+          {
+            "label": "Control",
+            "id": "Health Monitoring",
+            "properties": {}
+          },
+          {
+            "label": "Threat",
+            "id": "Unauthorised Access",
+            "properties": {}
+          }
+        ],
+        "retrievedRelationships": [
+          {
+            "from": {
+              "label": "Control",
+              "id": "Password Reset Procedure"
+            },
+            "type": "MITIGATES",
+            "to": {
+              "label": "Threat",
+              "id": "Account Takeover"
+            }
+          },
+          {
+            "from": {
+              "label": "Control",
+              "id": "Multi-Factor Authentication"
+            },
+            "type": "MITIGATES",
+            "to": {
+              "label": "Threat",
+              "id": "Account Takeover"
+            }
+          },
+          {
+            "from": {
+              "label": "Control",
+              "id": "Account Lockout"
+            },
+            "type": "MITIGATES",
+            "to": {
+              "label": "Threat",
+              "id": "Account Takeover"
+            }
+          },
+          {
+            "from": {
+              "label": "Document",
+              "id": "RVAS Incident Response Procedure"
+            },
+            "type": "SUPPORTS_RESPONSE_TO",
+            "to": {
+              "label": "Threat",
+              "id": "Account Takeover"
+            }
+          },
+          {
+            "from": {
+              "label": "Control",
+              "id": "Password Reset Procedure"
+            },
+            "type": "MITIGATES",
+            "to": {
+              "label": "Threat",
+              "id": "Credential Attack"
+            }
+          },
+          {
+            "from": {
+              "label": "Control",
+              "id": "Multi-Factor Authentication"
+            },
+            "type": "MITIGATES",
+            "to": {
+              "label": "Threat",
+              "id": "Credential Attack"
+            }
+          },
+          {
+            "from": {
+              "label": "Control",
+              "id": "Account Lockout"
+            },
+            "type": "MITIGATES",
+            "to": {
+              "label": "Threat",
+              "id": "Credential Attack"
+            }
+          },
+          {
+            "from": {
+              "label": "Document",
+              "id": "MITRE ATT&CK Password Guessing (T1110.001)"
+            },
+            "type": "SUPPORTS_RESPONSE_TO",
+            "to": {
+              "label": "Threat",
+              "id": "Credential Attack"
+            }
+          },
+          {
+            "from": {
+              "label": "Document",
+              "id": "RVAS Incident Response Procedure"
+            },
+            "type": "SUPPORTS_RESPONSE_TO",
+            "to": {
+              "label": "Threat",
+              "id": "Credential Attack"
+            }
+          },
+          {
+            "from": {
+              "label": "Control",
+              "id": "Data Loss Prevention"
+            },
+            "type": "MITIGATES",
+            "to": {
+              "label": "Threat",
+              "id": "Data Exfiltration"
+            }
+          },
+          {
+            "from": {
+              "label": "Control",
+              "id": "Access Log Review"
+            },
+            "type": "MITIGATES",
+            "to": {
+              "label": "Threat",
+              "id": "Data Exfiltration"
+            }
+          },
+          {
+            "from": {
+              "label": "Control",
+              "id": "Least Privilege"
+            },
+            "type": "MITIGATES",
+            "to": {
+              "label": "Threat",
+              "id": "Data Exfiltration"
+            }
+          },
+          {
+            "from": {
+              "label": "Document",
+              "id": "RVAS Incident Response Procedure"
+            },
+            "type": "SUPPORTS_RESPONSE_TO",
+            "to": {
+              "label": "Threat",
+              "id": "Data Exfiltration"
+            }
+          },
+          {
+            "from": {
+              "label": "Control",
+              "id": "Access Log Review"
+            },
+            "type": "MITIGATES",
+            "to": {
+              "label": "Threat",
+              "id": "Privilege Escalation"
+            }
+          },
+          {
+            "from": {
+              "label": "Control",
+              "id": "Least Privilege"
+            },
+            "type": "MITIGATES",
+            "to": {
+              "label": "Threat",
+              "id": "Privilege Escalation"
+            }
+          },
+          {
+            "from": {
+              "label": "Control",
+              "id": "Role-Based Access Control"
+            },
+            "type": "MITIGATES",
+            "to": {
+              "label": "Threat",
+              "id": "Privilege Escalation"
+            }
+          },
+          {
+            "from": {
+              "label": "Document",
+              "id": "RVAS Incident Response Procedure"
+            },
+            "type": "SUPPORTS_RESPONSE_TO",
+            "to": {
+              "label": "Threat",
+              "id": "Privilege Escalation"
+            }
+          },
+          {
+            "from": {
+              "label": "Control",
+              "id": "Rate Limiting"
+            },
+            "type": "MITIGATES",
+            "to": {
+              "label": "Threat",
+              "id": "Reconnaissance"
+            }
+          },
+          {
+            "from": {
+              "label": "Control",
+              "id": "Access Log Review"
+            },
+            "type": "MITIGATES",
+            "to": {
+              "label": "Threat",
+              "id": "Reconnaissance"
+            }
+          },
+          {
+            "from": {
+              "label": "Control",
+              "id": "Least Privilege"
+            },
+            "type": "MITIGATES",
+            "to": {
+              "label": "Threat",
+              "id": "Reconnaissance"
+            }
+          },
+          {
+            "from": {
+              "label": "Document",
+              "id": "RVAS Incident Response Procedure"
+            },
+            "type": "SUPPORTS_RESPONSE_TO",
+            "to": {
+              "label": "Threat",
+              "id": "Reconnaissance"
+            }
+          },
+          {
+            "from": {
+              "label": "Control",
+              "id": "Dependency Resilience"
+            },
+            "type": "MITIGATES",
+            "to": {
+              "label": "Threat",
+              "id": "Service Availability Threat"
+            }
+          },
+          {
+            "from": {
+              "label": "Control",
+              "id": "Incident Response"
+            },
+            "type": "MITIGATES",
+            "to": {
+              "label": "Threat",
+              "id": "Service Availability Threat"
+            }
+          },
+          {
+            "from": {
+              "label": "Control",
+              "id": "Health Monitoring"
+            },
+            "type": "MITIGATES",
+            "to": {
+              "label": "Threat",
+              "id": "Service Availability Threat"
+            }
+          },
+          {
+            "from": {
+              "label": "Document",
+              "id": "RVAS Incident Response Procedure"
+            },
+            "type": "SUPPORTS_RESPONSE_TO",
+            "to": {
+              "label": "Threat",
+              "id": "Service Availability Threat"
+            }
+          },
+          {
+            "from": {
+              "label": "Control",
+              "id": "Access Log Review"
+            },
+            "type": "MITIGATES",
+            "to": {
+              "label": "Threat",
+              "id": "Unauthorised Access"
+            }
+          },
+          {
+            "from": {
+              "label": "Control",
+              "id": "Least Privilege"
+            },
+            "type": "MITIGATES",
+            "to": {
+              "label": "Threat",
+              "id": "Unauthorised Access"
+            }
+          },
+          {
+            "from": {
+              "label": "Control",
+              "id": "Role-Based Access Control"
+            },
+            "type": "MITIGATES",
+            "to": {
+              "label": "Threat",
+              "id": "Unauthorised Access"
+            }
+          },
+          {
+            "from": {
+              "label": "Document",
+              "id": "RVAS Incident Response Procedure"
+            },
+            "type": "SUPPORTS_RESPONSE_TO",
+            "to": {
+              "label": "Threat",
+              "id": "Unauthorised Access"
+            }
+          }
+        ],
+        "structuredEvidence": {
+          "retrievedRelationships": [
+            "MITIGATES",
+            "SUPPORTS_RESPONSE_TO"
+          ]
+        },
+        "sourceDocuments": [
+          {
+            "name": "RVAS Incident Response Procedure",
+            "retrievedFrom": "Neo4j graph relationship to the retrieved threat"
+          },
+          {
+            "name": "MITRE ATT&CK Password Guessing (T1110.001)",
+            "retrievedFrom": "Neo4j graph relationship to the retrieved threat"
+          }
+        ],
+        "rowCount": 7,
+        "source": "Neo4j knowledge graph",
+        "confidence": "Evidence rows were returned by Neo4j. The local LLM was grounded in those rows; verify the displayed evidence for the supporting records.",
+        "retrievalExplanation": "Question mapped to the predefined query “Controls for alerts and threats”. Nodes, relationships and source documents shown below are derived from the returned Neo4j records. Answer generation: local-llm; model: qwen3:4b-instruct-2507-q4_K_M. Answer generated by the local Ollama model qwen3:4b-instruct-2507-q4_K_M using retrieved Neo4j rows.",
+        "retrievedRows": [
+          {
+            "threat": "Account Takeover",
+            "alertIds": [],
+            "controls": [
+              "Password Reset Procedure",
+              "Multi-Factor Authentication",
+              "Account Lockout"
+            ],
+            "documents": [
+              "RVAS Incident Response Procedure"
+            ]
+          },
+          {
+            "threat": "Credential Attack",
+            "alertIds": [
+              "alert-9f17dd2c-1ec8-4a6a-bcaf-f1692c1fe6e8"
+            ],
+            "controls": [
+              "Password Reset Procedure",
+              "Multi-Factor Authentication",
+              "Account Lockout"
+            ],
+            "documents": [
+              "MITRE ATT&CK Password Guessing (T1110.001)",
+              "RVAS Incident Response Procedure"
+            ]
+          },
+          {
+            "threat": "Data Exfiltration",
+            "alertIds": [],
+            "controls": [
+              "Data Loss Prevention",
+              "Access Log Review",
+              "Least Privilege"
+            ],
+            "documents": [
+              "RVAS Incident Response Procedure"
+            ]
+          },
+          {
+            "threat": "Privilege Escalation",
+            "alertIds": [],
+            "controls": [
+              "Access Log Review",
+              "Least Privilege",
+              "Role-Based Access Control"
+            ],
+            "documents": [
+              "RVAS Incident Response Procedure"
+            ]
+          },
+          {
+            "threat": "Reconnaissance",
+            "alertIds": [],
+            "controls": [
+              "Rate Limiting",
+              "Access Log Review",
+              "Least Privilege"
+            ],
+            "documents": [
+              "RVAS Incident Response Procedure"
+            ]
+          },
+          {
+            "threat": "Service Availability Threat",
+            "alertIds": [],
+            "controls": [
+              "Dependency Resilience",
+              "Incident Response",
+              "Health Monitoring"
+            ],
+            "documents": [
+              "RVAS Incident Response Procedure"
+            ]
+          },
+          {
+            "threat": "Unauthorised Access",
+            "alertIds": [
+              "alert-8dc27611-aae0-42a1-9e9f-51baffd02b1d",
+              "alert-fa9f157d-35ce-4c8c-870a-ecb0ea065c88",
+              "alert-6eb65278-e26e-4615-8dd0-68d37d3e72bc"
+            ],
+            "controls": [
+              "Access Log Review",
+              "Least Privilege",
+              "Role-Based Access Control"
+            ],
+            "documents": [
+              "RVAS Incident Response Procedure"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question": "Which services are downstream of the API Gateway and would be affected if it failed?",
+      "answer": "**What the graph shows**  \nThe graph shows four dependency paths: direct connections from the API Gateway to user-service, visitor-service, and access-service, and an indirect path from API Gateway to access-service, which then connects to visitor-service. This indicates that user-service, visitor-service, and access-service are downstream of the API Gateway.\n\n**Likely operational impact**  \nIf the API Gateway fails, user-service, access-service, and visitor-service would be directly or indirectly disrupted. User-service and access-service would lose access to the API Gateway, preventing user authentication and access control. Visitor-service would be affected indirectly via access-service, potentially impacting visitor session management.\n\n**Likely cause (conditional)**  \nFailure of the API Gateway could stem from a service outage, configuration error, or network issue—though this is conditional and not proven by the data.\n\n**What the graph does not prove**  \nThe graph does not confirm an actual failure, a vulnerability, or a root cause. It only shows dependency structure.\n\n**What to check next**  \nVerify API Gateway health status, validate configuration, and confirm service availability in the access-service and visitor-service logs.",
+      "answerSource": "local-llm",
+      "llmModel": "qwen3:4b-instruct-2507-q4_K_M",
+      "retrievalMethod": "Cypher-based GraphRAG: Neo4j retrieved the evidence and the local Ollama model qwen3:4b-instruct-2507-q4_K_M generated the answer from those rows.",
+      "queryUsed": "Service dependency impact",
+      "cypher": "\n    MATCH p=(s:Service {name:'api-gateway'})-[:DEPENDS_ON*1..3]->(dependent:Service)\n    RETURN [n IN nodes(p) | n.name] AS dependencyPath LIMIT 50",
+      "parameterizedCypher": "\n    MATCH p=(s:Service {name:'api-gateway'})-[:DEPENDS_ON*1..3]->(dependent:Service)\n    RETURN [n IN nodes(p) | n.name] AS dependencyPath LIMIT 50",
+      "queryParameters": {},
+      "investigationTarget": {},
+      "browserCypher": "MATCH p=(s:Service {name:'api-gateway'})-[:DEPENDS_ON*1..3]->(dependent:Service)\nRETURN p",
+      "evidence": {
+        "retrievedNodes": [
+          {
+            "label": "Service",
+            "id": "api-gateway",
+            "properties": {}
+          },
+          {
+            "label": "Service",
+            "id": "user-service",
+            "properties": {}
+          },
+          {
+            "label": "Service",
+            "id": "visitor-service",
+            "properties": {}
+          },
+          {
+            "label": "Service",
+            "id": "access-service",
+            "properties": {}
+          }
+        ],
+        "retrievedRelationships": [
+          {
+            "from": {
+              "label": "Service",
+              "id": "api-gateway"
+            },
+            "type": "DEPENDS_ON",
+            "to": {
+              "label": "Service",
+              "id": "user-service"
+            }
+          },
+          {
+            "from": {
+              "label": "Service",
+              "id": "api-gateway"
+            },
+            "type": "DEPENDS_ON",
+            "to": {
+              "label": "Service",
+              "id": "visitor-service"
+            }
+          },
+          {
+            "from": {
+              "label": "Service",
+              "id": "api-gateway"
+            },
+            "type": "DEPENDS_ON",
+            "to": {
+              "label": "Service",
+              "id": "access-service"
+            }
+          },
+          {
+            "from": {
+              "label": "Service",
+              "id": "access-service"
+            },
+            "type": "DEPENDS_ON",
+            "to": {
+              "label": "Service",
+              "id": "visitor-service"
+            }
+          }
+        ],
+        "structuredEvidence": {
+          "retrievedRelationships": [
+            "DEPENDS_ON"
+          ],
+          "dependencyPath": [
+            "api-gateway",
+            "user-service"
+          ],
+          "dependencyPaths": [
+            [
+              "api-gateway",
+              "user-service"
+            ],
+            [
+              "api-gateway",
+              "visitor-service"
+            ],
+            [
+              "api-gateway",
+              "access-service"
+            ],
+            [
+              "api-gateway",
+              "access-service",
+              "visitor-service"
+            ]
+          ]
+        },
+        "sourceDocuments": [],
+        "rowCount": 4,
+        "source": "Neo4j knowledge graph",
+        "confidence": "Evidence rows were returned by Neo4j. The local LLM was grounded in those rows; verify the displayed evidence for the supporting records.",
+        "retrievalExplanation": "Question mapped to the predefined query “Service dependency impact”. Nodes, relationships and source documents shown below are derived from the returned Neo4j records. Answer generation: local-llm; model: qwen3:4b-instruct-2507-q4_K_M. Answer generated by the local Ollama model qwen3:4b-instruct-2507-q4_K_M using retrieved Neo4j rows.",
+        "retrievedRows": [
+          {
+            "dependencyPath": [
+              "api-gateway",
+              "user-service"
+            ]
+          },
+          {
+            "dependencyPath": [
+              "api-gateway",
+              "visitor-service"
+            ]
+          },
+          {
+            "dependencyPath": [
+              "api-gateway",
+              "access-service"
+            ]
+          },
+          {
+            "dependencyPath": [
+              "api-gateway",
+              "access-service",
+              "visitor-service"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "uiQuestions": [
+    {
+      "question": "Why was alert alert-9f17dd2c-1ec8-4a6a-bcaf-f1692c1fe6e8 created, and what should be checked next?",
+      "answer": "**Why the alert was created**  \nAlert `alert-9f17dd2c-1ec8-4a6a-bcaf-f1692c1fe6e8` was created because the rule \"Multiple Failed Logins\" detected five failed login attempts for the same user (`portfolio-account-a`) and source IP (`192.0.2.41`) within five minutes.\n\n**Likely cause**  \nThe likely cause is a credential attack, specifically password guessing, as the repeated failed authentication attempts suggest an automated or brute-force attempt to gain access to the user account. This is supported by the MITRE ATT&CK technique T1110.001.\n\n**Why it matters**  \nThe alert matters because it indicates a potential unauthorized access attempt targeting a user account, which could lead to data exposure or system compromise if not addressed promptly.\n\n**Linked evidence**  \nFive failed login events (event IDs) occurred within a short timeframe, all targeting `/api/auth/login` with status code 401 and originating from the same IP.\n\n**What to check next**  \nVerify account ownership of `portfolio-account-a`, assess whether the source IP (`192.0.2.41`) is legitimate, and confirm if multi-factor authentication (MFA) is enforced. Also, validate whether the password reset procedure has been triggered.",
+      "answerSource": "local-llm",
+      "llmModel": "qwen3:4b-instruct-2507-q4_K_M",
+      "retrievalMethod": "Cypher-based GraphRAG: Neo4j retrieved the evidence and the local Ollama model qwen3:4b-instruct-2507-q4_K_M generated the answer from those rows.",
+      "queryUsed": "Latest alert investigation",
+      "cypher": "\n    MATCH (a:Alert)\n    WHERE a.alertId = 'alert-9f17dd2c-1ec8-4a6a-bcaf-f1692c1fe6e8'\n    WITH a ORDER BY a.timestamp DESC LIMIT 1\n    OPTIONAL MATCH (a)-[:AFFECTS]->(s:Service)\n    OPTIONAL MATCH (a)-[:INDICATES]->(t:Threat)\n    OPTIONAL MATCH (e:Event)-[:CREATED_ALERT]->(a)\n    OPTIONAL MATCH (c:Control)-[:MITIGATES]->(t)\n    OPTIONAL MATCH (d:Document)-[:SUPPORTS_RESPONSE_TO]->(t)\n    RETURN a.timestamp AS timestamp, a.alertId AS alertId, a.ruleName AS ruleName,\n      a.severity AS severity, a.status AS status, a.description AS description,\n      a.recommendedAction AS recommendedAction, a.affectedUser AS userId,\n      coalesce(s.name, a.affectedService) AS service, t.name AS threat,\n      collect(DISTINCT c.name) AS controls, collect(DISTINCT e.eventId) AS eventIds,\n      collect(DISTINCT CASE WHEN e IS NULL THEN null ELSE {\n        eventId: e.eventId, timestamp: e.timestamp, eventType: e.eventType,\n        serviceName: e.serviceName, severity: e.severity, userId: e.userId,\n        sourceIp: e.sourceIp, endpoint: e.endpoint, statusCode: e.statusCode,\n        message: e.message\n      } END) AS relatedEventRecords,\n      collect(DISTINCT d.name) AS documents",
+      "parameterizedCypher": "\n    MATCH (a:Alert)\n    WHERE $alertId IS NULL OR a.alertId = $alertId\n    WITH a ORDER BY a.timestamp DESC LIMIT 1\n    OPTIONAL MATCH (a)-[:AFFECTS]->(s:Service)\n    OPTIONAL MATCH (a)-[:INDICATES]->(t:Threat)\n    OPTIONAL MATCH (e:Event)-[:CREATED_ALERT]->(a)\n    OPTIONAL MATCH (c:Control)-[:MITIGATES]->(t)\n    OPTIONAL MATCH (d:Document)-[:SUPPORTS_RESPONSE_TO]->(t)\n    RETURN a.timestamp AS timestamp, a.alertId AS alertId, a.ruleName AS ruleName,\n      a.severity AS severity, a.status AS status, a.description AS description,\n      a.recommendedAction AS recommendedAction, a.affectedUser AS userId,\n      coalesce(s.name, a.affectedService) AS service, t.name AS threat,\n      collect(DISTINCT c.name) AS controls, collect(DISTINCT e.eventId) AS eventIds,\n      collect(DISTINCT CASE WHEN e IS NULL THEN null ELSE {\n        eventId: e.eventId, timestamp: e.timestamp, eventType: e.eventType,\n        serviceName: e.serviceName, severity: e.severity, userId: e.userId,\n        sourceIp: e.sourceIp, endpoint: e.endpoint, statusCode: e.statusCode,\n        message: e.message\n      } END) AS relatedEventRecords,\n      collect(DISTINCT d.name) AS documents",
+      "queryParameters": {
+        "alertId": "alert-9f17dd2c-1ec8-4a6a-bcaf-f1692c1fe6e8"
+      },
+      "investigationTarget": {
+        "alertId": "alert-9f17dd2c-1ec8-4a6a-bcaf-f1692c1fe6e8"
+      },
+      "browserCypher": "MATCH p=(a:Alert {alertId: 'alert-9f17dd2c-1ec8-4a6a-bcaf-f1692c1fe6e8'})-[*1..2]-(connected)\nRETURN p",
+      "evidence": {
+        "retrievedNodes": [
+          {
+            "label": "Alert",
+            "id": "alert-9f17dd2c-1ec8-4a6a-bcaf-f1692c1fe6e8",
+            "properties": {
+              "timestamp": "2026-12-20T08:35:32.001Z",
+              "ruleName": "Multiple Failed Logins",
+              "severity": "HIGH",
+              "status": "OPEN",
+              "description": "5 failed login attempts for the same user or source IP within five minutes.",
+              "recommendedAction": "Temporarily block or rate-limit the source, verify account ownership, and require password reset/MFA review."
+            }
+          },
+          {
+            "label": "Service",
+            "id": "user-service",
+            "properties": {}
+          },
+          {
+            "label": "Threat",
+            "id": "Credential Attack",
+            "properties": {}
+          },
+          {
+            "label": "User",
+            "id": "portfolio-account-a",
+            "properties": {}
+          },
+          {
+            "label": "Event",
+            "id": "evt-e41355d4-8211-468e-8962-0104a9c28250",
+            "properties": {
+              "severity": "MEDIUM",
+              "eventId": "evt-e41355d4-8211-468e-8962-0104a9c28250",
+              "endpoint": "/api/auth/login",
+              "sourceIp": "192.0.2.41",
+              "eventType": "FAILED_LOGIN",
+              "serviceName": "user-service",
+              "message": "Authentication request was rejected because the supplied credentials were not accepted.",
+              "userId": "portfolio-account-a",
+              "statusCode": 401,
+              "timestamp": "2026-12-20T08:35:31.888Z"
+            }
+          },
+          {
+            "label": "Endpoint",
+            "id": "/api/auth/login",
+            "properties": {
+              "path": "/api/auth/login"
+            }
+          },
+          {
+            "label": "Event",
+            "id": "evt-d4bb96d8-bc2e-42c6-999d-2dd06d2cdd29",
+            "properties": {
+              "severity": "MEDIUM",
+              "eventId": "evt-d4bb96d8-bc2e-42c6-999d-2dd06d2cdd29",
+              "endpoint": "/api/auth/login",
+              "sourceIp": "192.0.2.41",
+              "eventType": "FAILED_LOGIN",
+              "serviceName": "user-service",
+              "message": "Authentication request was rejected because the supplied credentials were not accepted.",
+              "userId": "portfolio-account-a",
+              "statusCode": 401,
+              "timestamp": "2026-12-20T08:35:31.516Z"
+            }
+          },
+          {
+            "label": "Event",
+            "id": "evt-da192bab-2e79-4989-bd24-5260739b2636",
+            "properties": {
+              "severity": "MEDIUM",
+              "eventId": "evt-da192bab-2e79-4989-bd24-5260739b2636",
+              "endpoint": "/api/auth/login",
+              "sourceIp": "192.0.2.41",
+              "eventType": "FAILED_LOGIN",
+              "serviceName": "user-service",
+              "message": "Authentication request was rejected because the supplied credentials were not accepted.",
+              "userId": "portfolio-account-a",
+              "statusCode": 401,
+              "timestamp": "2026-12-20T08:35:31.926Z"
+            }
+          },
+          {
+            "label": "Event",
+            "id": "evt-4b6e3a35-fb32-49de-9ef8-f184b79c1dd9",
+            "properties": {
+              "severity": "MEDIUM",
+              "eventId": "evt-4b6e3a35-fb32-49de-9ef8-f184b79c1dd9",
+              "endpoint": "/api/auth/login",
+              "sourceIp": "192.0.2.41",
+              "eventType": "FAILED_LOGIN",
+              "serviceName": "user-service",
+              "message": "Authentication request was rejected because the supplied credentials were not accepted.",
+              "userId": "portfolio-account-a",
+              "statusCode": 401,
+              "timestamp": "2026-12-20T08:35:31.968Z"
+            }
+          },
+          {
+            "label": "Event",
+            "id": "evt-70a27afa-8743-4d9e-9b42-7aa8d73d9e2a",
+            "properties": {
+              "severity": "MEDIUM",
+              "eventId": "evt-70a27afa-8743-4d9e-9b42-7aa8d73d9e2a",
+              "endpoint": "/api/auth/login",
+              "sourceIp": "192.0.2.41",
+              "eventType": "FAILED_LOGIN",
+              "serviceName": "user-service",
+              "message": "Authentication request was rejected because the supplied credentials were not accepted.",
+              "userId": "portfolio-account-a",
+              "statusCode": 401,
+              "timestamp": "2026-12-20T08:35:31.845Z"
+            }
+          },
+          {
+            "label": "Control",
+            "id": "Password Reset Procedure",
+            "properties": {}
+          },
+          {
+            "label": "Control",
+            "id": "Multi-Factor Authentication",
+            "properties": {}
+          },
+          {
+            "label": "Control",
+            "id": "Account Lockout",
+            "properties": {}
+          },
+          {
+            "label": "Document",
+            "id": "MITRE ATT&CK Password Guessing (T1110.001)",
+            "properties": {}
+          },
+          {
+            "label": "Document",
+            "id": "RVAS Incident Response Procedure",
+            "properties": {}
+          }
+        ],
+        "retrievedRelationships": [
+          {
+            "from": {
+              "label": "Alert",
+              "id": "alert-9f17dd2c-1ec8-4a6a-bcaf-f1692c1fe6e8"
+            },
+            "type": "AFFECTS",
+            "to": {
+              "label": "Service",
+              "id": "user-service"
+            }
+          },
+          {
+            "from": {
+              "label": "Alert",
+              "id": "alert-9f17dd2c-1ec8-4a6a-bcaf-f1692c1fe6e8"
+            },
+            "type": "INDICATES",
+            "to": {
+              "label": "Threat",
+              "id": "Credential Attack"
+            }
+          },
+          {
+            "from": {
+              "label": "User",
+              "id": "portfolio-account-a"
+            },
+            "type": "ASSOCIATED_WITH",
+            "to": {
+              "label": "Alert",
+              "id": "alert-9f17dd2c-1ec8-4a6a-bcaf-f1692c1fe6e8"
+            }
+          },
+          {
+            "from": {
+              "label": "Event",
+              "id": "evt-e41355d4-8211-468e-8962-0104a9c28250"
+            },
+            "type": "CREATED_ALERT",
+            "to": {
+              "label": "Alert",
+              "id": "alert-9f17dd2c-1ec8-4a6a-bcaf-f1692c1fe6e8"
+            }
+          },
+          {
+            "from": {
+              "label": "User",
+              "id": "portfolio-account-a"
+            },
+            "type": "TRIGGERED",
+            "to": {
+              "label": "Event",
+              "id": "evt-e41355d4-8211-468e-8962-0104a9c28250"
+            }
+          },
+          {
+            "from": {
+              "label": "Event",
+              "id": "evt-e41355d4-8211-468e-8962-0104a9c28250"
+            },
+            "type": "GENERATED_BY",
+            "to": {
+              "label": "Service",
+              "id": "user-service"
+            }
+          },
+          {
+            "from": {
+              "label": "Event",
+              "id": "evt-e41355d4-8211-468e-8962-0104a9c28250"
+            },
+            "type": "TARGETED",
+            "to": {
+              "label": "Endpoint",
+              "id": "/api/auth/login"
+            }
+          },
+          {
+            "from": {
+              "label": "Event",
+              "id": "evt-d4bb96d8-bc2e-42c6-999d-2dd06d2cdd29"
+            },
+            "type": "CREATED_ALERT",
+            "to": {
+              "label": "Alert",
+              "id": "alert-9f17dd2c-1ec8-4a6a-bcaf-f1692c1fe6e8"
+            }
+          },
+          {
+            "from": {
+              "label": "User",
+              "id": "portfolio-account-a"
+            },
+            "type": "TRIGGERED",
+            "to": {
+              "label": "Event",
+              "id": "evt-d4bb96d8-bc2e-42c6-999d-2dd06d2cdd29"
+            }
+          },
+          {
+            "from": {
+              "label": "Event",
+              "id": "evt-d4bb96d8-bc2e-42c6-999d-2dd06d2cdd29"
+            },
+            "type": "GENERATED_BY",
+            "to": {
+              "label": "Service",
+              "id": "user-service"
+            }
+          },
+          {
+            "from": {
+              "label": "Event",
+              "id": "evt-d4bb96d8-bc2e-42c6-999d-2dd06d2cdd29"
+            },
+            "type": "TARGETED",
+            "to": {
+              "label": "Endpoint",
+              "id": "/api/auth/login"
+            }
+          },
+          {
+            "from": {
+              "label": "Event",
+              "id": "evt-da192bab-2e79-4989-bd24-5260739b2636"
+            },
+            "type": "CREATED_ALERT",
+            "to": {
+              "label": "Alert",
+              "id": "alert-9f17dd2c-1ec8-4a6a-bcaf-f1692c1fe6e8"
+            }
+          },
+          {
+            "from": {
+              "label": "User",
+              "id": "portfolio-account-a"
+            },
+            "type": "TRIGGERED",
+            "to": {
+              "label": "Event",
+              "id": "evt-da192bab-2e79-4989-bd24-5260739b2636"
+            }
+          },
+          {
+            "from": {
+              "label": "Event",
+              "id": "evt-da192bab-2e79-4989-bd24-5260739b2636"
+            },
+            "type": "GENERATED_BY",
+            "to": {
+              "label": "Service",
+              "id": "user-service"
+            }
+          },
+          {
+            "from": {
+              "label": "Event",
+              "id": "evt-da192bab-2e79-4989-bd24-5260739b2636"
+            },
+            "type": "TARGETED",
+            "to": {
+              "label": "Endpoint",
+              "id": "/api/auth/login"
+            }
+          },
+          {
+            "from": {
+              "label": "Event",
+              "id": "evt-4b6e3a35-fb32-49de-9ef8-f184b79c1dd9"
+            },
+            "type": "CREATED_ALERT",
+            "to": {
+              "label": "Alert",
+              "id": "alert-9f17dd2c-1ec8-4a6a-bcaf-f1692c1fe6e8"
+            }
+          },
+          {
+            "from": {
+              "label": "User",
+              "id": "portfolio-account-a"
+            },
+            "type": "TRIGGERED",
+            "to": {
+              "label": "Event",
+              "id": "evt-4b6e3a35-fb32-49de-9ef8-f184b79c1dd9"
+            }
+          },
+          {
+            "from": {
+              "label": "Event",
+              "id": "evt-4b6e3a35-fb32-49de-9ef8-f184b79c1dd9"
+            },
+            "type": "GENERATED_BY",
+            "to": {
+              "label": "Service",
+              "id": "user-service"
+            }
+          },
+          {
+            "from": {
+              "label": "Event",
+              "id": "evt-4b6e3a35-fb32-49de-9ef8-f184b79c1dd9"
+            },
+            "type": "TARGETED",
+            "to": {
+              "label": "Endpoint",
+              "id": "/api/auth/login"
+            }
+          },
+          {
+            "from": {
+              "label": "Event",
+              "id": "evt-70a27afa-8743-4d9e-9b42-7aa8d73d9e2a"
+            },
+            "type": "CREATED_ALERT",
+            "to": {
+              "label": "Alert",
+              "id": "alert-9f17dd2c-1ec8-4a6a-bcaf-f1692c1fe6e8"
+            }
+          },
+          {
+            "from": {
+              "label": "User",
+              "id": "portfolio-account-a"
+            },
+            "type": "TRIGGERED",
+            "to": {
+              "label": "Event",
+              "id": "evt-70a27afa-8743-4d9e-9b42-7aa8d73d9e2a"
+            }
+          },
+          {
+            "from": {
+              "label": "Event",
+              "id": "evt-70a27afa-8743-4d9e-9b42-7aa8d73d9e2a"
+            },
+            "type": "GENERATED_BY",
+            "to": {
+              "label": "Service",
+              "id": "user-service"
+            }
+          },
+          {
+            "from": {
+              "label": "Event",
+              "id": "evt-70a27afa-8743-4d9e-9b42-7aa8d73d9e2a"
+            },
+            "type": "TARGETED",
+            "to": {
+              "label": "Endpoint",
+              "id": "/api/auth/login"
+            }
+          },
+          {
+            "from": {
+              "label": "Control",
+              "id": "Password Reset Procedure"
+            },
+            "type": "MITIGATES",
+            "to": {
+              "label": "Threat",
+              "id": "Credential Attack"
+            }
+          },
+          {
+            "from": {
+              "label": "Control",
+              "id": "Multi-Factor Authentication"
+            },
+            "type": "MITIGATES",
+            "to": {
+              "label": "Threat",
+              "id": "Credential Attack"
+            }
+          },
+          {
+            "from": {
+              "label": "Control",
+              "id": "Account Lockout"
+            },
+            "type": "MITIGATES",
+            "to": {
+              "label": "Threat",
+              "id": "Credential Attack"
+            }
+          },
+          {
+            "from": {
+              "label": "Document",
+              "id": "MITRE ATT&CK Password Guessing (T1110.001)"
+            },
+            "type": "SUPPORTS_RESPONSE_TO",
+            "to": {
+              "label": "Threat",
+              "id": "Credential Attack"
+            }
+          },
+          {
+            "from": {
+              "label": "Document",
+              "id": "RVAS Incident Response Procedure"
+            },
+            "type": "SUPPORTS_RESPONSE_TO",
+            "to": {
+              "label": "Threat",
+              "id": "Credential Attack"
+            }
+          }
+        ],
+        "structuredEvidence": {
+          "retrievedRelationships": [
+            "AFFECTS",
+            "INDICATES",
+            "ASSOCIATED_WITH",
+            "CREATED_ALERT",
+            "TRIGGERED",
+            "GENERATED_BY",
+            "TARGETED",
+            "MITIGATES",
+            "SUPPORTS_RESPONSE_TO"
+          ],
+          "alertId": "alert-9f17dd2c-1ec8-4a6a-bcaf-f1692c1fe6e8",
+          "rule": "Multiple Failed Logins",
+          "description": "5 failed login attempts for the same user or source IP within five minutes.",
+          "severity": "HIGH",
+          "service": "user-service",
+          "threat": "Credential Attack",
+          "events": [
+            "evt-e41355d4-8211-468e-8962-0104a9c28250",
+            "evt-d4bb96d8-bc2e-42c6-999d-2dd06d2cdd29",
+            "evt-da192bab-2e79-4989-bd24-5260739b2636",
+            "evt-4b6e3a35-fb32-49de-9ef8-f184b79c1dd9",
+            "evt-70a27afa-8743-4d9e-9b42-7aa8d73d9e2a"
+          ],
+          "endpoints": [],
+          "controls": [
+            "Password Reset Procedure",
+            "Multi-Factor Authentication",
+            "Account Lockout"
+          ],
+          "procedures": [
+            "MITRE ATT&CK Password Guessing (T1110.001)",
+            "RVAS Incident Response Procedure"
+          ],
+          "requestedTarget": {
+            "alertId": "alert-9f17dd2c-1ec8-4a6a-bcaf-f1692c1fe6e8"
+          }
+        },
+        "sourceDocuments": [
+          {
+            "name": "MITRE ATT&CK Password Guessing (T1110.001)",
+            "retrievedFrom": "Neo4j graph relationship to the retrieved threat"
+          },
+          {
+            "name": "RVAS Incident Response Procedure",
+            "retrievedFrom": "Neo4j graph relationship to the retrieved threat"
+          }
+        ],
+        "rowCount": 1,
+        "source": "Neo4j knowledge graph",
+        "confidence": "Evidence rows were returned by Neo4j. The local LLM was grounded in those rows; verify the displayed evidence for the supporting records.",
+        "retrievalExplanation": "Question mapped to the predefined query “Latest alert investigation”. Nodes, relationships and source documents shown below are derived from the returned Neo4j records. Answer generation: local-llm; model: qwen3:4b-instruct-2507-q4_K_M. Answer generated by the local Ollama model qwen3:4b-instruct-2507-q4_K_M using retrieved Neo4j rows.",
+        "retrievedRows": [
+          {
+            "timestamp": "2026-12-20T08:35:32.001Z",
+            "alertId": "alert-9f17dd2c-1ec8-4a6a-bcaf-f1692c1fe6e8",
+            "ruleName": "Multiple Failed Logins",
+            "severity": "HIGH",
+            "status": "OPEN",
+            "description": "5 failed login attempts for the same user or source IP within five minutes.",
+            "recommendedAction": "Temporarily block or rate-limit the source, verify account ownership, and require password reset/MFA review.",
+            "userId": "portfolio-account-a",
+            "service": "user-service",
+            "threat": "Credential Attack",
+            "controls": [
+              "Password Reset Procedure",
+              "Multi-Factor Authentication",
+              "Account Lockout"
+            ],
+            "eventIds": [
+              "evt-e41355d4-8211-468e-8962-0104a9c28250",
+              "evt-d4bb96d8-bc2e-42c6-999d-2dd06d2cdd29",
+              "evt-da192bab-2e79-4989-bd24-5260739b2636",
+              "evt-4b6e3a35-fb32-49de-9ef8-f184b79c1dd9",
+              "evt-70a27afa-8743-4d9e-9b42-7aa8d73d9e2a"
+            ],
+            "relatedEventRecords": [
+              {
+                "severity": "MEDIUM",
+                "eventId": "evt-e41355d4-8211-468e-8962-0104a9c28250",
+                "endpoint": "/api/auth/login",
+                "sourceIp": "192.0.2.41",
+                "eventType": "FAILED_LOGIN",
+                "serviceName": "user-service",
+                "message": "Authentication request was rejected because the supplied credentials were not accepted.",
+                "userId": "portfolio-account-a",
+                "statusCode": 401,
+                "timestamp": "2026-12-20T08:35:31.888Z"
+              },
+              {
+                "severity": "MEDIUM",
+                "eventId": "evt-d4bb96d8-bc2e-42c6-999d-2dd06d2cdd29",
+                "endpoint": "/api/auth/login",
+                "sourceIp": "192.0.2.41",
+                "eventType": "FAILED_LOGIN",
+                "serviceName": "user-service",
+                "message": "Authentication request was rejected because the supplied credentials were not accepted.",
+                "userId": "portfolio-account-a",
+                "statusCode": 401,
+                "timestamp": "2026-12-20T08:35:31.516Z"
+              },
+              {
+                "severity": "MEDIUM",
+                "eventId": "evt-da192bab-2e79-4989-bd24-5260739b2636",
+                "endpoint": "/api/auth/login",
+                "sourceIp": "192.0.2.41",
+                "eventType": "FAILED_LOGIN",
+                "serviceName": "user-service",
+                "message": "Authentication request was rejected because the supplied credentials were not accepted.",
+                "userId": "portfolio-account-a",
+                "statusCode": 401,
+                "timestamp": "2026-12-20T08:35:31.926Z"
+              },
+              {
+                "severity": "MEDIUM",
+                "eventId": "evt-4b6e3a35-fb32-49de-9ef8-f184b79c1dd9",
+                "endpoint": "/api/auth/login",
+                "sourceIp": "192.0.2.41",
+                "eventType": "FAILED_LOGIN",
+                "serviceName": "user-service",
+                "message": "Authentication request was rejected because the supplied credentials were not accepted.",
+                "userId": "portfolio-account-a",
+                "statusCode": 401,
+                "timestamp": "2026-12-20T08:35:31.968Z"
+              },
+              {
+                "severity": "MEDIUM",
+                "eventId": "evt-70a27afa-8743-4d9e-9b42-7aa8d73d9e2a",
+                "endpoint": "/api/auth/login",
+                "sourceIp": "192.0.2.41",
+                "eventType": "FAILED_LOGIN",
+                "serviceName": "user-service",
+                "message": "Authentication request was rejected because the supplied credentials were not accepted.",
+                "userId": "portfolio-account-a",
+                "statusCode": 401,
+                "timestamp": "2026-12-20T08:35:31.845Z"
+              }
+            ],
+            "documents": [
+              "MITRE ATT&CK Password Guessing (T1110.001)",
+              "RVAS Incident Response Procedure"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question": "Which controls can mitigate the threats behind the current alerts?",
+      "answer": "**Question Type: Alert Investigation**\n\nThe retrieved rows show that specific controls can mitigate threats associated with current alerts. For instance, the threat \"Unauthorised Access\" (linked to alerts `alert-8dc27611-aae0-42a1-9e9f-51baffd02b1d`, `alert-fa9f157d-35ce-4c8c-870a-ecb0ea065c88`, and `alert-6eb65278-e26e-4615-8dd0-68d37d3e72bc`) is mitigated by \"Access Log Review\", \"Least Privilege\", and \"Role-Based Access Control\". Similarly, \"Credential Attack\" (linked to alert `alert-9f17dd2c-1ec8-4a6a-bcaf-f1692c1fe6e8`) is mitigated by the same controls. The threat \"Account Takeover\" is mitigated by \"Password Reset Procedure\", \"Multi-Factor Authentication\", and \"Account Lockout\". \n\n**Recommendations**:\n1. Enforce Multi-Factor Authentication for all user accounts to reduce risk of account takeover.\n2. Implement and audit the Password Reset Procedure to ensure secure credential recovery.\n3. Apply Least Privilege and Role-Based Access Control policies to limit access to sensitive systems.\n4. Review access logs regularly to detect anomalous activity, especially for high-risk alerts.\n\nThese controls are supported by the \"RVAS Incident Response Procedure\" document, which provides operational guidance. The graph does not specify which threats are currently active or which controls are implemented.",
+      "answerSource": "local-llm",
+      "llmModel": "qwen3:4b-instruct-2507-q4_K_M",
+      "retrievalMethod": "Cypher-based GraphRAG: Neo4j retrieved the evidence and the local Ollama model qwen3:4b-instruct-2507-q4_K_M generated the answer from those rows.",
+      "queryUsed": "Controls for alerts and threats",
+      "cypher": "\n    MATCH (c:Control)-[:MITIGATES]->(t:Threat)\n    OPTIONAL MATCH (a:Alert)-[:INDICATES]->(t)\n    OPTIONAL MATCH (d:Document)-[:SUPPORTS_RESPONSE_TO]->(t)\n    RETURN t.name AS threat, collect(DISTINCT a.alertId) AS alertIds,\n      collect(DISTINCT c.name) AS controls,\n      collect(DISTINCT d.name) AS documents\n    ORDER BY threat",
+      "parameterizedCypher": "\n    MATCH (c:Control)-[:MITIGATES]->(t:Threat)\n    OPTIONAL MATCH (a:Alert)-[:INDICATES]->(t)\n    OPTIONAL MATCH (d:Document)-[:SUPPORTS_RESPONSE_TO]->(t)\n    RETURN t.name AS threat, collect(DISTINCT a.alertId) AS alertIds,\n      collect(DISTINCT c.name) AS controls,\n      collect(DISTINCT d.name) AS documents\n    ORDER BY threat",
+      "queryParameters": {},
+      "investigationTarget": {},
+      "browserCypher": "MATCH p=(c:Control)-[:MITIGATES]->(t:Threat)\nRETURN p",
+      "evidence": {
+        "retrievedNodes": [
+          {
+            "label": "Threat",
+            "id": "Account Takeover",
+            "properties": {}
+          },
+          {
+            "label": "Control",
+            "id": "Password Reset Procedure",
+            "properties": {}
+          },
+          {
+            "label": "Control",
+            "id": "Multi-Factor Authentication",
+            "properties": {}
+          },
+          {
+            "label": "Control",
+            "id": "Account Lockout",
+            "properties": {}
+          },
+          {
+            "label": "Document",
+            "id": "RVAS Incident Response Procedure",
+            "properties": {}
+          },
+          {
+            "label": "Threat",
+            "id": "Credential Attack",
+            "properties": {}
+          },
+          {
+            "label": "Document",
+            "id": "MITRE ATT&CK Password Guessing (T1110.001)",
+            "properties": {}
+          },
+          {
+            "label": "Threat",
+            "id": "Data Exfiltration",
+            "properties": {}
+          },
+          {
+            "label": "Control",
+            "id": "Data Loss Prevention",
+            "properties": {}
+          },
+          {
+            "label": "Control",
+            "id": "Access Log Review",
+            "properties": {}
+          },
+          {
+            "label": "Control",
+            "id": "Least Privilege",
+            "properties": {}
+          },
+          {
+            "label": "Threat",
+            "id": "Privilege Escalation",
+            "properties": {}
+          },
+          {
+            "label": "Control",
+            "id": "Role-Based Access Control",
+            "properties": {}
+          },
+          {
+            "label": "Threat",
+            "id": "Reconnaissance",
+            "properties": {}
+          },
+          {
+            "label": "Control",
+            "id": "Rate Limiting",
+            "properties": {}
+          },
+          {
+            "label": "Threat",
+            "id": "Service Availability Threat",
+            "properties": {}
+          },
+          {
+            "label": "Control",
+            "id": "Dependency Resilience",
+            "properties": {}
+          },
+          {
+            "label": "Control",
+            "id": "Incident Response",
+            "properties": {}
+          },
+          {
+            "label": "Control",
+            "id": "Health Monitoring",
+            "properties": {}
+          },
+          {
+            "label": "Threat",
+            "id": "Unauthorised Access",
+            "properties": {}
+          }
+        ],
+        "retrievedRelationships": [
+          {
+            "from": {
+              "label": "Control",
+              "id": "Password Reset Procedure"
+            },
+            "type": "MITIGATES",
+            "to": {
+              "label": "Threat",
+              "id": "Account Takeover"
+            }
+          },
+          {
+            "from": {
+              "label": "Control",
+              "id": "Multi-Factor Authentication"
+            },
+            "type": "MITIGATES",
+            "to": {
+              "label": "Threat",
+              "id": "Account Takeover"
+            }
+          },
+          {
+            "from": {
+              "label": "Control",
+              "id": "Account Lockout"
+            },
+            "type": "MITIGATES",
+            "to": {
+              "label": "Threat",
+              "id": "Account Takeover"
+            }
+          },
+          {
+            "from": {
+              "label": "Document",
+              "id": "RVAS Incident Response Procedure"
+            },
+            "type": "SUPPORTS_RESPONSE_TO",
+            "to": {
+              "label": "Threat",
+              "id": "Account Takeover"
+            }
+          },
+          {
+            "from": {
+              "label": "Control",
+              "id": "Password Reset Procedure"
+            },
+            "type": "MITIGATES",
+            "to": {
+              "label": "Threat",
+              "id": "Credential Attack"
+            }
+          },
+          {
+            "from": {
+              "label": "Control",
+              "id": "Multi-Factor Authentication"
+            },
+            "type": "MITIGATES",
+            "to": {
+              "label": "Threat",
+              "id": "Credential Attack"
+            }
+          },
+          {
+            "from": {
+              "label": "Control",
+              "id": "Account Lockout"
+            },
+            "type": "MITIGATES",
+            "to": {
+              "label": "Threat",
+              "id": "Credential Attack"
+            }
+          },
+          {
+            "from": {
+              "label": "Document",
+              "id": "MITRE ATT&CK Password Guessing (T1110.001)"
+            },
+            "type": "SUPPORTS_RESPONSE_TO",
+            "to": {
+              "label": "Threat",
+              "id": "Credential Attack"
+            }
+          },
+          {
+            "from": {
+              "label": "Document",
+              "id": "RVAS Incident Response Procedure"
+            },
+            "type": "SUPPORTS_RESPONSE_TO",
+            "to": {
+              "label": "Threat",
+              "id": "Credential Attack"
+            }
+          },
+          {
+            "from": {
+              "label": "Control",
+              "id": "Data Loss Prevention"
+            },
+            "type": "MITIGATES",
+            "to": {
+              "label": "Threat",
+              "id": "Data Exfiltration"
+            }
+          },
+          {
+            "from": {
+              "label": "Control",
+              "id": "Access Log Review"
+            },
+            "type": "MITIGATES",
+            "to": {
+              "label": "Threat",
+              "id": "Data Exfiltration"
+            }
+          },
+          {
+            "from": {
+              "label": "Control",
+              "id": "Least Privilege"
+            },
+            "type": "MITIGATES",
+            "to": {
+              "label": "Threat",
+              "id": "Data Exfiltration"
+            }
+          },
+          {
+            "from": {
+              "label": "Document",
+              "id": "RVAS Incident Response Procedure"
+            },
+            "type": "SUPPORTS_RESPONSE_TO",
+            "to": {
+              "label": "Threat",
+              "id": "Data Exfiltration"
+            }
+          },
+          {
+            "from": {
+              "label": "Control",
+              "id": "Access Log Review"
+            },
+            "type": "MITIGATES",
+            "to": {
+              "label": "Threat",
+              "id": "Privilege Escalation"
+            }
+          },
+          {
+            "from": {
+              "label": "Control",
+              "id": "Least Privilege"
+            },
+            "type": "MITIGATES",
+            "to": {
+              "label": "Threat",
+              "id": "Privilege Escalation"
+            }
+          },
+          {
+            "from": {
+              "label": "Control",
+              "id": "Role-Based Access Control"
+            },
+            "type": "MITIGATES",
+            "to": {
+              "label": "Threat",
+              "id": "Privilege Escalation"
+            }
+          },
+          {
+            "from": {
+              "label": "Document",
+              "id": "RVAS Incident Response Procedure"
+            },
+            "type": "SUPPORTS_RESPONSE_TO",
+            "to": {
+              "label": "Threat",
+              "id": "Privilege Escalation"
+            }
+          },
+          {
+            "from": {
+              "label": "Control",
+              "id": "Rate Limiting"
+            },
+            "type": "MITIGATES",
+            "to": {
+              "label": "Threat",
+              "id": "Reconnaissance"
+            }
+          },
+          {
+            "from": {
+              "label": "Control",
+              "id": "Access Log Review"
+            },
+            "type": "MITIGATES",
+            "to": {
+              "label": "Threat",
+              "id": "Reconnaissance"
+            }
+          },
+          {
+            "from": {
+              "label": "Control",
+              "id": "Least Privilege"
+            },
+            "type": "MITIGATES",
+            "to": {
+              "label": "Threat",
+              "id": "Reconnaissance"
+            }
+          },
+          {
+            "from": {
+              "label": "Document",
+              "id": "RVAS Incident Response Procedure"
+            },
+            "type": "SUPPORTS_RESPONSE_TO",
+            "to": {
+              "label": "Threat",
+              "id": "Reconnaissance"
+            }
+          },
+          {
+            "from": {
+              "label": "Control",
+              "id": "Dependency Resilience"
+            },
+            "type": "MITIGATES",
+            "to": {
+              "label": "Threat",
+              "id": "Service Availability Threat"
+            }
+          },
+          {
+            "from": {
+              "label": "Control",
+              "id": "Incident Response"
+            },
+            "type": "MITIGATES",
+            "to": {
+              "label": "Threat",
+              "id": "Service Availability Threat"
+            }
+          },
+          {
+            "from": {
+              "label": "Control",
+              "id": "Health Monitoring"
+            },
+            "type": "MITIGATES",
+            "to": {
+              "label": "Threat",
+              "id": "Service Availability Threat"
+            }
+          },
+          {
+            "from": {
+              "label": "Document",
+              "id": "RVAS Incident Response Procedure"
+            },
+            "type": "SUPPORTS_RESPONSE_TO",
+            "to": {
+              "label": "Threat",
+              "id": "Service Availability Threat"
+            }
+          },
+          {
+            "from": {
+              "label": "Control",
+              "id": "Access Log Review"
+            },
+            "type": "MITIGATES",
+            "to": {
+              "label": "Threat",
+              "id": "Unauthorised Access"
+            }
+          },
+          {
+            "from": {
+              "label": "Control",
+              "id": "Least Privilege"
+            },
+            "type": "MITIGATES",
+            "to": {
+              "label": "Threat",
+              "id": "Unauthorised Access"
+            }
+          },
+          {
+            "from": {
+              "label": "Control",
+              "id": "Role-Based Access Control"
+            },
+            "type": "MITIGATES",
+            "to": {
+              "label": "Threat",
+              "id": "Unauthorised Access"
+            }
+          },
+          {
+            "from": {
+              "label": "Document",
+              "id": "RVAS Incident Response Procedure"
+            },
+            "type": "SUPPORTS_RESPONSE_TO",
+            "to": {
+              "label": "Threat",
+              "id": "Unauthorised Access"
+            }
+          }
+        ],
+        "structuredEvidence": {
+          "retrievedRelationships": [
+            "MITIGATES",
+            "SUPPORTS_RESPONSE_TO"
+          ]
+        },
+        "sourceDocuments": [
+          {
+            "name": "RVAS Incident Response Procedure",
+            "retrievedFrom": "Neo4j graph relationship to the retrieved threat"
+          },
+          {
+            "name": "MITRE ATT&CK Password Guessing (T1110.001)",
+            "retrievedFrom": "Neo4j graph relationship to the retrieved threat"
+          }
+        ],
+        "rowCount": 7,
+        "source": "Neo4j knowledge graph",
+        "confidence": "Evidence rows were returned by Neo4j. The local LLM was grounded in those rows; verify the displayed evidence for the supporting records.",
+        "retrievalExplanation": "Question mapped to the predefined query “Controls for alerts and threats”. Nodes, relationships and source documents shown below are derived from the returned Neo4j records. Answer generation: local-llm; model: qwen3:4b-instruct-2507-q4_K_M. Answer generated by the local Ollama model qwen3:4b-instruct-2507-q4_K_M using retrieved Neo4j rows.",
+        "retrievedRows": [
+          {
+            "threat": "Account Takeover",
+            "alertIds": [],
+            "controls": [
+              "Password Reset Procedure",
+              "Multi-Factor Authentication",
+              "Account Lockout"
+            ],
+            "documents": [
+              "RVAS Incident Response Procedure"
+            ]
+          },
+          {
+            "threat": "Credential Attack",
+            "alertIds": [
+              "alert-9f17dd2c-1ec8-4a6a-bcaf-f1692c1fe6e8"
+            ],
+            "controls": [
+              "Password Reset Procedure",
+              "Multi-Factor Authentication",
+              "Account Lockout"
+            ],
+            "documents": [
+              "MITRE ATT&CK Password Guessing (T1110.001)",
+              "RVAS Incident Response Procedure"
+            ]
+          },
+          {
+            "threat": "Data Exfiltration",
+            "alertIds": [],
+            "controls": [
+              "Data Loss Prevention",
+              "Access Log Review",
+              "Least Privilege"
+            ],
+            "documents": [
+              "RVAS Incident Response Procedure"
+            ]
+          },
+          {
+            "threat": "Privilege Escalation",
+            "alertIds": [],
+            "controls": [
+              "Access Log Review",
+              "Least Privilege",
+              "Role-Based Access Control"
+            ],
+            "documents": [
+              "RVAS Incident Response Procedure"
+            ]
+          },
+          {
+            "threat": "Reconnaissance",
+            "alertIds": [],
+            "controls": [
+              "Rate Limiting",
+              "Access Log Review",
+              "Least Privilege"
+            ],
+            "documents": [
+              "RVAS Incident Response Procedure"
+            ]
+          },
+          {
+            "threat": "Service Availability Threat",
+            "alertIds": [],
+            "controls": [
+              "Dependency Resilience",
+              "Incident Response",
+              "Health Monitoring"
+            ],
+            "documents": [
+              "RVAS Incident Response Procedure"
+            ]
+          },
+          {
+            "threat": "Unauthorised Access",
+            "alertIds": [
+              "alert-8dc27611-aae0-42a1-9e9f-51baffd02b1d",
+              "alert-fa9f157d-35ce-4c8c-870a-ecb0ea065c88",
+              "alert-6eb65278-e26e-4615-8dd0-68d37d3e72bc"
+            ],
+            "controls": [
+              "Access Log Review",
+              "Least Privilege",
+              "Role-Based Access Control"
+            ],
+            "documents": [
+              "RVAS Incident Response Procedure"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question": "Which services are downstream of the API Gateway and would be affected if it failed?",
+      "answer": "**What the graph shows**  \nThe graph shows four dependency paths: direct connections from the API Gateway to user-service, visitor-service, and access-service, and an indirect path from API Gateway to access-service, which then connects to visitor-service. This indicates that user-service, visitor-service, and access-service are downstream of the API Gateway.\n\n**Likely operational impact**  \nIf the API Gateway fails, user-service, access-service, and visitor-service would be directly or indirectly disrupted. User-service and access-service would lose access to the API Gateway, preventing user authentication and access control. Visitor-service would be affected indirectly via access-service, potentially impacting visitor session management.\n\n**Likely cause (conditional)**  \nFailure of the API Gateway could stem from a service outage, configuration error, or network issue—though this is conditional and not proven by the data.\n\n**What the graph does not prove**  \nThe graph does not confirm an actual failure, a vulnerability, or a root cause. It only shows dependency structure.\n\n**What to check next**  \nVerify API Gateway health status, validate configuration, and confirm service availability in the access-service and visitor-service logs.",
+      "answerSource": "local-llm",
+      "llmModel": "qwen3:4b-instruct-2507-q4_K_M",
+      "retrievalMethod": "Cypher-based GraphRAG: Neo4j retrieved the evidence and the local Ollama model qwen3:4b-instruct-2507-q4_K_M generated the answer from those rows.",
+      "queryUsed": "Service dependency impact",
+      "cypher": "\n    MATCH p=(s:Service {name:'api-gateway'})-[:DEPENDS_ON*1..3]->(dependent:Service)\n    RETURN [n IN nodes(p) | n.name] AS dependencyPath LIMIT 50",
+      "parameterizedCypher": "\n    MATCH p=(s:Service {name:'api-gateway'})-[:DEPENDS_ON*1..3]->(dependent:Service)\n    RETURN [n IN nodes(p) | n.name] AS dependencyPath LIMIT 50",
+      "queryParameters": {},
+      "investigationTarget": {},
+      "browserCypher": "MATCH p=(s:Service {name:'api-gateway'})-[:DEPENDS_ON*1..3]->(dependent:Service)\nRETURN p",
+      "evidence": {
+        "retrievedNodes": [
+          {
+            "label": "Service",
+            "id": "api-gateway",
+            "properties": {}
+          },
+          {
+            "label": "Service",
+            "id": "user-service",
+            "properties": {}
+          },
+          {
+            "label": "Service",
+            "id": "visitor-service",
+            "properties": {}
+          },
+          {
+            "label": "Service",
+            "id": "access-service",
+            "properties": {}
+          }
+        ],
+        "retrievedRelationships": [
+          {
+            "from": {
+              "label": "Service",
+              "id": "api-gateway"
+            },
+            "type": "DEPENDS_ON",
+            "to": {
+              "label": "Service",
+              "id": "user-service"
+            }
+          },
+          {
+            "from": {
+              "label": "Service",
+              "id": "api-gateway"
+            },
+            "type": "DEPENDS_ON",
+            "to": {
+              "label": "Service",
+              "id": "visitor-service"
+            }
+          },
+          {
+            "from": {
+              "label": "Service",
+              "id": "api-gateway"
+            },
+            "type": "DEPENDS_ON",
+            "to": {
+              "label": "Service",
+              "id": "access-service"
+            }
+          },
+          {
+            "from": {
+              "label": "Service",
+              "id": "access-service"
+            },
+            "type": "DEPENDS_ON",
+            "to": {
+              "label": "Service",
+              "id": "visitor-service"
+            }
+          }
+        ],
+        "structuredEvidence": {
+          "retrievedRelationships": [
+            "DEPENDS_ON"
+          ],
+          "dependencyPath": [
+            "api-gateway",
+            "user-service"
+          ],
+          "dependencyPaths": [
+            [
+              "api-gateway",
+              "user-service"
+            ],
+            [
+              "api-gateway",
+              "visitor-service"
+            ],
+            [
+              "api-gateway",
+              "access-service"
+            ],
+            [
+              "api-gateway",
+              "access-service",
+              "visitor-service"
+            ]
+          ]
+        },
+        "sourceDocuments": [],
+        "rowCount": 4,
+        "source": "Neo4j knowledge graph",
+        "confidence": "Evidence rows were returned by Neo4j. The local LLM was grounded in those rows; verify the displayed evidence for the supporting records.",
+        "retrievalExplanation": "Question mapped to the predefined query “Service dependency impact”. Nodes, relationships and source documents shown below are derived from the returned Neo4j records. Answer generation: local-llm; model: qwen3:4b-instruct-2507-q4_K_M. Answer generated by the local Ollama model qwen3:4b-instruct-2507-q4_K_M using retrieved Neo4j rows.",
+        "retrievedRows": [
+          {
+            "dependencyPath": [
+              "api-gateway",
+              "user-service"
+            ]
+          },
+          {
+            "dependencyPath": [
+              "api-gateway",
+              "visitor-service"
+            ]
+          },
+          {
+            "dependencyPath": [
+              "api-gateway",
+              "access-service"
+            ]
+          },
+          {
+            "dependencyPath": [
+              "api-gateway",
+              "access-service",
+              "visitor-service"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

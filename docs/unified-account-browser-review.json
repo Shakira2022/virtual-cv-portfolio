@@ -1,0 +1,22 @@
+{
+  "reviewedAt": "2026-12-20T20:47:50.625Z",
+  "isolatedDatabase": true,
+  "realBookingsChanged": false,
+  "realCredentialsChanged": false,
+  "checks": [
+    "One footer account entry and one dialog for both actors",
+    "Role switching keeps the same dialog and clears passwords and errors",
+    "The active role does not reset a typed draft",
+    "Guest entry still appears before the portfolio and needs no password",
+    "Guest password sign-in restores private bookings",
+    "Owner sign-in and sign-out work in the shared form and preserve guest bookings",
+    "Both roles share one title, field layout, and primary-button alignment",
+    "Popup uses the portfolio font and fits a phone without overflow",
+    "The private owner workspace reuses the shared popup and owner data provider",
+    "Owner workspace sign-in stays on its page and populates running-app settings",
+    "Running-app updates and booking confirmation still save through the real API",
+    "View sessions returns from owner workspace to requests",
+    "Owner logout without a guest restores guest entry and revokes private access"
+  ],
+  "pageErrors": []
+}

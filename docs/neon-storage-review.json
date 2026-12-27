@@ -1,0 +1,21 @@
+{
+  "reviewedAt": "2026-12-21T08:23:29.147Z",
+  "backend": "PostgreSQL / Neon",
+  "isolatedSchema": true,
+  "productionRecordsChanged": false,
+  "checks": [
+    "Password-free guests and atomic first-booking protection",
+    "Concurrent booking exclusion and database-level overlap protection",
+    "Guest isolation and returning-account sessions",
+    "Private booking edits, rollback, reconfirmation, and stale-update rejection",
+    "One-minute availability between 09:00 and 18:00",
+    "Versioned owner replies and private read acknowledgements",
+    "Live access ownership and exact time boundaries",
+    "Owner session revocation and distributed rate limits",
+    "Earlier cookie-based booking protection and migration",
+    "Persistent push subscriptions, atomic job claims, and no duplicate delivery",
+    "State survives pool closure and reconnection",
+    "Transactional live signals, rollback isolation, and listener reconnection"
+  ],
+  "externalNotificationsSent": false
+}
